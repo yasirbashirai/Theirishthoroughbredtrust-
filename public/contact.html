@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+<!-- Shared <head>: fonts, Tailwind (CDN for the prototype), brand colours from the ITT logo -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="images/itt-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: {
+      forest: { DEFAULT: '#1F4E2C', dark: '#143620', light: '#2F6B3E', mist: '#E8F0E9' },
+      plum:   { DEFAULT: '#5B2670', dark: '#3E1950', light: '#7A3F91', mist: '#F3ECF6' },
+      cream:  { DEFAULT: '#FAF7F0', deep: '#F2ECDF' },
+      ink:    '#24262B'
+    },
+    fontFamily: { serif: ['"Cormorant Garamond"','Georgia','serif'], sans: ['Manrope','system-ui','sans-serif'] }
+  } } }
+</script>
+<style>
+  body{font-family:Manrope,system-ui,sans-serif;color:#24262B;background:#FAF7F0}
+  .eyebrow{font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700}
+  .reveal{opacity:0;transform:translateY(18px);transition:all .8s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .thread{background:linear-gradient(90deg,transparent,#5B2670 20%,#1F4E2C 80%,transparent);height:2px}
+</style>
+
+<title>Contact | Irish Thoroughbred Trust</title>
+<meta name="description" content="Contact the Irish Thoroughbred Trust: general, welfare and finance enquiries, seeking help for a vulnerable thoroughbred, or reporting a welfare concern.">
+</head>
+<body>
+<!-- Site header: logo, navigation, donate button, mobile menu -->
+<header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-forest/10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
+    <a href="index.html" class="flex items-center gap-3 shrink-0" aria-label="Irish Thoroughbred Trust home">
+      <img src="images/itt-icon.png" alt="" class="h-14 w-auto">
+      <span class="leading-none">
+        <span class="block font-serif font-bold text-forest text-[1.35rem] tracking-wide">Irish Thoroughbred</span>
+        <span class="block font-serif font-bold text-plum text-sm tracking-[.4em] mt-0.5">TRUST</span>
+      </span>
+    </a>
+    <nav class="hidden lg:flex items-center gap-8 text-[15px] font-semibold text-ink/80">
+      <a data-nav="index" href="index.html" class="hover:text-forest">Home</a>
+      <a data-nav="about" href="about.html" class="hover:text-forest">About Us</a>
+      <a data-nav="schemes" href="schemes.html" class="hover:text-forest">Welfare Schemes</a>
+      <a data-nav="support" href="support.html" class="hover:text-forest">Support Us</a>
+      <a data-nav="contact" aria-current="page" class="text-forest border-b-2 border-forest pb-1" href="contact.html">Contact</a>
+    </nav>
+    <div class="flex items-center gap-2">
+      <a href="support.html#donate" class="hidden sm:inline-flex items-center gap-2 bg-forest hover:bg-forest-dark text-white font-semibold px-5 py-2.5 rounded-full transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.5.8-1.3 2.3-2.5 4.4-2.5 3.6 0 5.7 3.8 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>
+        Donate
+      </a>
+      <button id="menuBtn" class="lg:hidden p-2 rounded-lg text-forest" aria-label="Open menu">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div id="mobileMenu" class="hidden lg:hidden border-t border-forest/10 bg-white">
+    <nav class="px-4 py-4 flex flex-col gap-1 font-semibold">
+      <a href="index.html" class="py-2">Home</a><a href="about.html" class="py-2">About Us</a>
+      <a href="schemes.html" class="py-2">Welfare Schemes</a><a href="support.html" class="py-2">Support Us</a>
+      <a href="contact.html" class="py-2">Contact</a>
+      <a href="support.html#donate" class="mt-2 text-center bg-forest text-white py-3 rounded-full">Donate</a>
+    </nav>
+  </div>
+</header>
+
+
+<main>
+  <!-- ===== HERO ===== -->
+  <section class="relative bg-forest-dark text-white overflow-hidden">
+    <img src="images/racing-hooves.jpg" alt="" class="absolute inset-0 w-full h-full object-cover opacity-35">
+    <div class="absolute inset-0 bg-gradient-to-t from-forest-dark via-forest-dark/60 to-transparent"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 py-24 lg:py-32">
+      <p class="eyebrow text-white/70">Contact Us</p>
+      <h1 class="font-serif font-bold text-5xl sm:text-6xl lg:text-7xl mt-4 max-w-3xl leading-[1.05]">We'd love to hear from you.</h1>
+      <p class="mt-5 text-lg text-white/80 max-w-2xl">Have a question about ITT, our work, or ways to support thoroughbreds? Get in touch using the form below or the right email address.</p>
+    </div>
+  </section>
+
+  <!-- ===== EMAIL CARDS ===== -->
+  <section class="-mt-12 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid md:grid-cols-3 gap-5">
+      <a href="mailto:info@itt.ie" class="reveal rounded-3xl bg-white shadow-xl shadow-forest/10 p-7 hover:-translate-y-1 transition">
+        <p class="eyebrow text-plum">General enquiries</p><p class="font-serif font-bold text-2xl text-forest mt-2">info@itt.ie</p>
+        <p class="mt-2 text-sm text-ink/65">Questions about ITT, our work, partnerships or anything else.</p></a>
+      <a href="mailto:welfare@itt.ie" class="reveal rounded-3xl bg-white shadow-xl shadow-forest/10 p-7 hover:-translate-y-1 transition">
+        <p class="eyebrow text-plum">Welfare enquiries</p><p class="font-serif font-bold text-2xl text-forest mt-2">welfare@itt.ie</p>
+        <p class="mt-2 text-sm text-ink/65">A thoroughbred's welfare, a horse's circumstances, or reporting a concern.</p></a>
+      <a href="mailto:finance@itt.ie" class="reveal rounded-3xl bg-white shadow-xl shadow-forest/10 p-7 hover:-translate-y-1 transition">
+        <p class="eyebrow text-plum">Finance enquiries</p><p class="font-serif font-bold text-2xl text-forest mt-2">finance@itt.ie</p>
+        <p class="mt-2 text-sm text-ink/65">Donations, memberships and finance-related questions.</p></a>
+    </div>
+  </section>
+
+  <!-- ===== HELP + FORM ===== -->
+  <section class="py-20 lg:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-12">
+      <div class="space-y-6">
+        <div class="reveal rounded-3xl bg-forest-mist p-8">
+          <h2 class="font-serif font-bold text-forest text-3xl">Seeking help for a vulnerable thoroughbred</h2>
+          <p class="mt-3 text-ink/75 leading-relaxed">Contact us with details of the horse and its circumstances. Each horse is assessed case by case, with support matched to its individual needs.</p>
+          <a href="schemes.html" class="inline-block mt-4 font-semibold text-forest hover:text-plum">See our welfare schemes →</a>
+        </div>
+        <div class="reveal rounded-3xl bg-plum-mist p-8">
+          <h2 class="font-serif font-bold text-plum text-3xl">Reporting a welfare concern</h2>
+          <p class="mt-3 text-ink/75 leading-relaxed">Email <a href="mailto:welfare@itt.ie" class="text-plum font-semibold underline">welfare@itt.ie</a> with details of your concern and any relevant information.</p>
+          <p class="mt-4 text-sm font-semibold text-plum-dark bg-white rounded-2xl p-4">If a horse needs urgent assistance, please contact the appropriate animal welfare or veterinary service directly.</p>
+        </div>
+        <div class="reveal rounded-3xl bg-white p-8 flex gap-6 items-center">
+          <svg class="w-20 h-26 text-forest shrink-0" viewBox="0 0 100 131" fill="currentColor"><use href="#ireland"/></svg>
+          <div>
+            <h2 class="font-serif font-bold text-forest text-2xl">Our area of operation</h2>
+            <p class="mt-2 text-ink/75">The entire island of Ireland, covering both Northern Ireland and the Republic of Ireland, working with racing industry and charitable partners in both jurisdictions.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact form (prototype: in WordPress use the Form block / Jetpack form sending to info@itt.ie) -->
+      <div class="reveal rounded-[2rem] bg-white shadow-xl shadow-forest/10 p-8 sm:p-10">
+        <h2 class="font-serif font-bold text-forest text-4xl">Get in touch</h2>
+        <p class="mt-2 text-ink/65">We'll reply as soon as we can.</p>
+        <form id="contactForm" class="mt-8 space-y-5">
+          <div class="grid sm:grid-cols-2 gap-5">
+            <label class="block"><span class="text-sm font-semibold">Name *</span><input required class="mt-1.5 w-full rounded-xl border border-ink/15 bg-cream px-4 py-3 focus:outline-none focus:ring-2 focus:ring-forest"></label>
+            <label class="block"><span class="text-sm font-semibold">Email *</span><input type="email" required class="mt-1.5 w-full rounded-xl border border-ink/15 bg-cream px-4 py-3 focus:outline-none focus:ring-2 focus:ring-forest"></label>
+          </div>
+          <label class="block"><span class="text-sm font-semibold">Phone</span><input type="tel" class="mt-1.5 w-full rounded-xl border border-ink/15 bg-cream px-4 py-3 focus:outline-none focus:ring-2 focus:ring-forest"></label>
+          <label class="block"><span class="text-sm font-semibold">What is it about?</span>
+            <select class="mt-1.5 w-full rounded-xl border border-ink/15 bg-cream px-4 py-3 focus:outline-none focus:ring-2 focus:ring-forest">
+              <option>General enquiry</option><option>Help for a vulnerable thoroughbred</option><option>Report a welfare concern</option><option>Membership</option><option>Donations &amp; finance</option><option>Partnerships &amp; events</option>
+            </select></label>
+          <label class="block"><span class="text-sm font-semibold">Message *</span><textarea required rows="5" class="mt-1.5 w-full rounded-xl border border-ink/15 bg-cream px-4 py-3 focus:outline-none focus:ring-2 focus:ring-forest"></textarea></label>
+          <button class="w-full bg-forest hover:bg-forest-dark text-white font-bold py-4 rounded-full transition">Send message</button>
+          <p class="text-xs text-ink/50 text-center">Your details are kept confidential and used only to reply to you.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Site footer: logo, links, contact emails, area of operation -->
+<footer class="bg-forest-dark text-white/80">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-16 grid gap-12 md:grid-cols-2 lg:grid-cols-4">
+    <div class="lg:col-span-1">
+      <div class="bg-white rounded-2xl p-4 inline-block"><img src="images/itt-logo.png" alt="Irish Thoroughbred Trust logo" class="h-28 w-auto"></div>
+      <p class="mt-5 font-serif italic text-xl text-white">Because every Irish thoroughbred matters.</p>
+    </div>
+    <div>
+      <h3 class="eyebrow text-white/50 mb-4">Explore</h3>
+      <ul class="space-y-2.5">
+        <li><a href="about.html" class="hover:text-white">About Us</a></li>
+        <li><a href="schemes.html" class="hover:text-white">Welfare Schemes</a></li>
+        <li><a href="schemes.html#apply" class="hover:text-white">Apply for Assistance</a></li>
+        <li><a href="support.html" class="hover:text-white">Support Us</a></li>
+        <li><a href="about.html#organisations" class="hover:text-white">Relevant Organisations</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="eyebrow text-white/50 mb-4">Get in touch</h3>
+      <ul class="space-y-2.5">
+        <li>General: <a href="mailto:info@itt.ie" class="text-white hover:underline">info@itt.ie</a></li>
+        <li>Welfare: <a href="mailto:welfare@itt.ie" class="text-white hover:underline">welfare@itt.ie</a></li>
+        <li>Finance: <a href="mailto:finance@itt.ie" class="text-white hover:underline">finance@itt.ie</a></li>
+      </ul>
+      <p class="mt-5 text-sm">Operating across the whole island of Ireland, North and South.</p>
+    </div>
+    <div>
+      <h3 class="eyebrow text-white/50 mb-4">Stay in touch</h3>
+      <p class="text-sm mb-4">News, events and updates on our work for the Irish thoroughbred.</p>
+      <form class="flex gap-2" onsubmit="event.preventDefault();this.innerHTML='<p class=&quot;text-white font-semibold&quot;>Thank you for signing up!</p>'">
+        <input type="email" required placeholder="Your email" class="w-full min-w-0 rounded-full px-4 py-2.5 text-ink text-sm">
+        <button class="bg-plum hover:bg-plum-light text-white font-semibold text-sm px-4 rounded-full shrink-0">Sign up</button>
+      </form>
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row gap-3 justify-between text-sm text-white/50">
+      <p>© <span id="yr"></span> Irish Thoroughbred Trust (ITT). Protect · Support · Celebrate.</p>
+      <p>Charity / company no: <span class="text-white/70">[to be added]</span></p>
+    </div>
+  </div>
+</footer>
+<script>
+  // Footer year, mobile menu toggle, scroll reveal animation
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  document.getElementById('menuBtn').onclick = () => document.getElementById('mobileMenu').classList.toggle('hidden');
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+<!-- Ireland outline (whole island), reused across the site via <use href="#ireland"> -->
+<svg width="0" height="0" class="absolute" aria-hidden="true"><symbol id="ireland" viewBox="0 0 100 131"><path d="M62.1 2.3 L70.1 8.1 L67.3 12.3 L75.9 8.1 L85.5 7.4 L92.2 19.4 L90.3 25.8 L99.4 33.9 L97.1 37.1 L94.9 39.7 L84.6 45.2 L81.7 47.5 L84.2 53.3 L87.4 67.2 L84.6 68.5 L86.5 70.4 L88.4 80.1 L85.5 85.6 L84.6 93.7 L81.3 100.8 L81.5 105.9 L70.5 107.6 L57.7 108.9 L52.9 113.0 L44.2 117.9 L40.4 122.7 L31.7 126.6 L15.0 129.2 L21.1 121.8 L14.4 126.0 L8.6 124.4 L19.2 116.3 L4.8 118.5 L4.8 114.0 L13.5 108.2 L1.9 108.2 L7.7 102.7 L15.4 102.7 L12.5 98.5 L23.1 92.1 L12.9 93.3 L22.1 84.0 L25.6 74.3 L29.8 70.4 L25.0 71.4 L7.7 66.2 L14.4 59.1 L19.2 53.3 L6.7 47.8 L9.6 37.1 L13.5 38.8 L24.0 36.2 L26.9 40.4 L39.4 37.1 L41.3 31.7 L46.1 26.8 L41.3 28.4 L35.0 26.5 L34.6 24.9 L35.6 22.6 L39.4 20.3 L43.8 9.7 L50.4 8.1 L56.7 5.8 L58.6 12.9 L59.6 5.5 Z"/></symbol></svg>
+
+<script>
+  // Prototype form: show a thank-you message (real sending is handled by the WordPress form block)
+  document.getElementById('contactForm').onsubmit = e => { e.preventDefault(); e.target.innerHTML = '<div class="text-center py-10"><p class="font-serif font-bold text-3xl text-forest">Thank you!</p><p class="mt-2 text-ink/70">Your message has been sent. We will be in touch soon.</p></div>'; };
+</script>
+</body>
+</html>

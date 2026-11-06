@@ -1,0 +1,49 @@
+<!-- Site footer: logo, links, contact emails, area of operation -->
+<footer class="bg-forest-dark text-white/80">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-16 grid gap-12 md:grid-cols-2 lg:grid-cols-4">
+    <div class="lg:col-span-1">
+      <div class="bg-white rounded-2xl p-4 inline-block"><img src="images/itt-logo.png" alt="Irish Thoroughbred Trust logo" class="h-28 w-auto"></div>
+      <p class="mt-5 font-serif italic text-xl text-white">Because every Irish thoroughbred matters.</p>
+    </div>
+    <div>
+      <h3 class="eyebrow text-white/50 mb-4">Explore</h3>
+      <ul class="space-y-2.5">
+        <li><a href="about.html" class="hover:text-white">About Us</a></li>
+        <li><a href="schemes.html" class="hover:text-white">Welfare Schemes</a></li>
+        <li><a href="schemes.html#apply" class="hover:text-white">Apply for Assistance</a></li>
+        <li><a href="support.html" class="hover:text-white">Support Us</a></li>
+        <li><a href="about.html#organisations" class="hover:text-white">Relevant Organisations</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="eyebrow text-white/50 mb-4">Get in touch</h3>
+      <ul class="space-y-2.5">
+        <li>General: <a href="mailto:info@itt.ie" class="text-white hover:underline">info@itt.ie</a></li>
+        <li>Welfare: <a href="mailto:welfare@itt.ie" class="text-white hover:underline">welfare@itt.ie</a></li>
+        <li>Finance: <a href="mailto:finance@itt.ie" class="text-white hover:underline">finance@itt.ie</a></li>
+      </ul>
+      <p class="mt-5 text-sm">Operating across the whole island of Ireland, North and South.</p>
+    </div>
+    <div>
+      <h3 class="eyebrow text-white/50 mb-4">Stay in touch</h3>
+      <p class="text-sm mb-4">News, events and updates on our work for the Irish thoroughbred.</p>
+      <form class="flex gap-2" onsubmit="event.preventDefault();this.innerHTML='<p class=&quot;text-white font-semibold&quot;>Thank you for signing up!</p>'">
+        <input type="email" required placeholder="Your email" class="w-full min-w-0 rounded-full px-4 py-2.5 text-ink text-sm">
+        <button class="bg-plum hover:bg-plum-light text-white font-semibold text-sm px-4 rounded-full shrink-0">Sign up</button>
+      </form>
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row gap-3 justify-between text-sm text-white/50">
+      <p>© <span id="yr"></span> Irish Thoroughbred Trust (ITT). Protect · Support · Celebrate.</p>
+      <p>Charity / company no: <span class="text-white/70">[to be added]</span></p>
+    </div>
+  </div>
+</footer>
+<script>
+  // Footer year, mobile menu toggle, scroll reveal animation
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  document.getElementById('menuBtn').onclick = () => document.getElementById('mobileMenu').classList.toggle('hidden');
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>

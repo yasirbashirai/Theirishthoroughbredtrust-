@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+<!-- Shared <head>: fonts, Tailwind (CDN for the prototype), brand colours from the ITT logo -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="images/itt-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: {
+      forest: { DEFAULT: '#1F4E2C', dark: '#143620', light: '#2F6B3E', mist: '#E8F0E9' },
+      plum:   { DEFAULT: '#5B2670', dark: '#3E1950', light: '#7A3F91', mist: '#F3ECF6' },
+      cream:  { DEFAULT: '#FAF7F0', deep: '#F2ECDF' },
+      ink:    '#24262B'
+    },
+    fontFamily: { serif: ['"Cormorant Garamond"','Georgia','serif'], sans: ['Manrope','system-ui','sans-serif'] }
+  } } }
+</script>
+<style>
+  body{font-family:Manrope,system-ui,sans-serif;color:#24262B;background:#FAF7F0}
+  .eyebrow{font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700}
+  .reveal{opacity:0;transform:translateY(18px);transition:all .8s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .thread{background:linear-gradient(90deg,transparent,#5B2670 20%,#1F4E2C 80%,transparent);height:2px}
+</style>
+
+<title>Support Us | Irish Thoroughbred Trust</title>
+<meta name="description" content="Donate, become a member, join our events or sign up to our newsletter. 100% of your support goes to helping vulnerable Irish thoroughbreds.">
+</head>
+<body>
+<!-- Site header: logo, navigation, donate button, mobile menu -->
+<header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-forest/10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
+    <a href="index.html" class="flex items-center gap-3 shrink-0" aria-label="Irish Thoroughbred Trust home">
+      <img src="images/itt-icon.png" alt="" class="h-14 w-auto">
+      <span class="leading-none">
+        <span class="block font-serif font-bold text-forest text-[1.35rem] tracking-wide">Irish Thoroughbred</span>
+        <span class="block font-serif font-bold text-plum text-sm tracking-[.4em] mt-0.5">TRUST</span>
+      </span>
+    </a>
+    <nav class="hidden lg:flex items-center gap-8 text-[15px] font-semibold text-ink/80">
+      <a data-nav="index" href="index.html" class="hover:text-forest">Home</a>
+      <a data-nav="about" href="about.html" class="hover:text-forest">About Us</a>
+      <a data-nav="schemes" href="schemes.html" class="hover:text-forest">Welfare Schemes</a>
+      <a data-nav="support" aria-current="page" class="text-forest border-b-2 border-forest pb-1" href="support.html">Support Us</a>
+      <a data-nav="contact" href="contact.html" class="hover:text-forest">Contact</a>
+    </nav>
+    <div class="flex items-center gap-2">
+      <a href="support.html#donate" class="hidden sm:inline-flex items-center gap-2 bg-forest hover:bg-forest-dark text-white font-semibold px-5 py-2.5 rounded-full transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.5.8-1.3 2.3-2.5 4.4-2.5 3.6 0 5.7 3.8 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>
+        Donate
+      </a>
+      <button id="menuBtn" class="lg:hidden p-2 rounded-lg text-forest" aria-label="Open menu">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div id="mobileMenu" class="hidden lg:hidden border-t border-forest/10 bg-white">
+    <nav class="px-4 py-4 flex flex-col gap-1 font-semibold">
+      <a href="index.html" class="py-2">Home</a><a href="about.html" class="py-2">About Us</a>
+      <a href="schemes.html" class="py-2">Welfare Schemes</a><a href="support.html" class="py-2">Support Us</a>
+      <a href="contact.html" class="py-2">Contact</a>
+      <a href="support.html#donate" class="mt-2 text-center bg-forest text-white py-3 rounded-full">Donate</a>
+    </nav>
+  </div>
+</header>
+
+
+<main>
+  <!-- ===== HERO + DONATE ===== -->
+  <section id="donate" class="py-16 lg:py-24 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-12 items-start">
+      <div class="reveal">
+        <p class="eyebrow text-plum">Support Us</p>
+        <h1 class="font-serif font-bold text-forest text-5xl sm:text-6xl leading-[1.05] mt-4">Help us create a strong voice for the Irish thoroughbred.</h1>
+        <p class="mt-6 text-lg text-ink/75 leading-relaxed">As a social enterprise, ITT depends on your support. 100% of your subscription or donation goes to helping vulnerable thoroughbreds and shining a positive light on best practice in their management.</p>
+        <img src="images/hand-muzzle.jpg" alt="A hand gently stroking a horse's muzzle" class="mt-8 rounded-[2rem] w-full h-72 object-cover">
+      </div>
+
+      <!-- Donation widget (prototype: connect to Stripe / PayPal / WordPress donations block) -->
+      <div class="reveal lg:sticky lg:top-28 rounded-[2rem] bg-white shadow-xl shadow-forest/10 p-8 sm:p-10">
+        <h2 class="font-serif font-bold text-forest text-3xl">Make a donation</h2>
+        <div class="mt-6 grid grid-cols-2 bg-cream rounded-full p-1 text-sm font-semibold" id="freq">
+          <button data-f="once" class="py-2.5 rounded-full bg-forest text-white">One-off</button>
+          <button data-f="monthly" class="py-2.5 rounded-full text-ink/70">Monthly</button>
+        </div>
+        <div class="mt-6 grid grid-cols-3 gap-3" id="amounts">
+          <button data-a="10" class="amt py-4 rounded-2xl border-2 border-forest/15 font-bold text-xl text-forest">€10</button>
+          <button data-a="25" class="amt py-4 rounded-2xl border-2 border-forest bg-forest-mist font-bold text-xl text-forest">€25</button>
+          <button data-a="50" class="amt py-4 rounded-2xl border-2 border-forest/15 font-bold text-xl text-forest">€50</button>
+          <button data-a="100" class="amt py-4 rounded-2xl border-2 border-forest/15 font-bold text-xl text-forest">€100</button>
+          <button data-a="250" class="amt py-4 rounded-2xl border-2 border-forest/15 font-bold text-xl text-forest">€250</button>
+          <label class="relative"><span class="absolute left-3 top-1/2 -translate-y-1/2 font-bold text-forest">€</span><input id="custom" type="number" min="1" placeholder="Other" class="w-full h-full pl-7 pr-2 rounded-2xl border-2 border-forest/15 font-bold text-forest"></label>
+        </div>
+        <p id="impact" class="mt-5 text-sm text-ink/70 bg-plum-mist rounded-2xl p-4">€25 helps towards transport, so a horse in need reaches immediate veterinary care.</p>
+        <a href="#" id="donateBtn" class="mt-6 block text-center bg-forest hover:bg-forest-dark text-white font-bold text-lg py-4 rounded-full transition">Donate €25</a>
+        <p class="mt-4 text-xs text-ink/50 text-center flex items-center justify-center gap-2"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>Secure payment · Card, Apple Pay &amp; Google Pay</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MEMBERSHIP ===== -->
+  <section id="member" class="bg-white py-20 lg:py-28 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-14 items-center">
+      <div class="reveal relative">
+        <img src="images/dark-horse-rug.jpg" alt="A dark bay horse in a rug looking over a rail" class="rounded-[2rem] w-full h-[28rem] object-cover object-[50%_30%]">
+        <div class="absolute -bottom-6 right-6 bg-plum text-white rounded-2xl px-6 py-4 shadow-xl"><p class="font-serif italic text-xl">“…because every single Irish thoroughbred matters.”</p></div>
+      </div>
+      <div class="reveal">
+        <p class="eyebrow text-plum">Become a Member</p>
+        <h2 class="font-serif font-bold text-forest text-4xl sm:text-5xl mt-3 leading-tight">Join the community behind the thoroughbred.</h2>
+        <p class="mt-6 text-lg text-ink/75 leading-relaxed">Members are the heart of ITT. Your membership helps us be the voice of the thoroughbred and protect this precious, sentient animal from foalhood to life's end.</p>
+        <ul class="mt-6 space-y-3 text-ink/80">
+          <li class="flex gap-3"><span class="text-forest font-bold">✓</span>Regular updates on the horses we help</li>
+          <li class="flex gap-3"><span class="text-forest font-bold">✓</span>Invitations to ITT events and fundraisers</li>
+          <li class="flex gap-3"><span class="text-forest font-bold">✓</span>A real say in the future of thoroughbred welfare</li>
+        </ul>
+        <a href="contact.html" class="inline-block mt-8 bg-plum hover:bg-plum-dark text-white font-semibold px-7 py-3.5 rounded-full">Become a Member</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EVENTS / NEWSLETTER / MERCH ===== -->
+  <section class="py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid md:grid-cols-3 gap-6">
+      <div class="reveal rounded-3xl bg-white overflow-hidden">
+        <img src="images/child-riding.jpg" alt="A young rider smiling on horseback" class="w-full h-52 object-cover">
+        <div class="p-8">
+          <p class="eyebrow text-plum">Fundraising &amp; Events</p>
+          <h3 class="font-serif font-bold text-2xl text-forest mt-2">Bringing people together</h3>
+          <p class="mt-3 text-ink/70">Throughout the year, ITT brings people together to support the thoroughbred, raise awareness and build connections across the racing industry. Upcoming events will be listed here.</p>
+        </div>
+      </div>
+      <div id="newsletter" class="reveal rounded-3xl bg-forest text-white overflow-hidden scroll-mt-24">
+        <img src="images/young-horse.jpg" alt="A young bay horse trotting in a paddock" class="w-full h-52 object-cover">
+        <div class="p-8">
+          <p class="eyebrow text-white/60">Newsletter</p>
+          <h3 class="font-serif font-bold text-2xl mt-2">Stay up to date</h3>
+          <p class="mt-3 text-white/80">ITT news, events, fundraising and developments in thoroughbred welfare and aftercare.</p>
+          <form class="mt-5 flex flex-col gap-2" onsubmit="event.preventDefault();this.innerHTML='<p class=&quot;font-semibold&quot;>Thank you, you are on the list!</p>'">
+            <input type="email" required placeholder="Your email address" class="rounded-full px-4 py-3 text-ink">
+            <button class="bg-white text-forest font-bold rounded-full py-3">Sign up</button>
+          </form>
+        </div>
+      </div>
+      <div class="reveal rounded-3xl bg-white overflow-hidden">
+        <img src="images/paddock-horse.jpg" alt="A bay horse in a green paddock" class="w-full h-52 object-cover">
+        <div class="p-8">
+          <p class="eyebrow text-plum">Merchandise</p>
+          <h3 class="font-serif font-bold text-2xl text-forest mt-2">ITT shop: coming soon</h3>
+          <p class="mt-3 text-ink/70">Wear your support for the Irish thoroughbred. ITT merchandise will be available here. Check back for updates.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Site footer: logo, links, contact emails, area of operation -->
+<footer class="bg-forest-dark text-white/80">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-16 grid gap-12 md:grid-cols-2 lg:grid-cols-4">
+    <div class="lg:col-span-1">
+      <div class="bg-white rounded-2xl p-4 inline-block"><img src="images/itt-logo.png" alt="Irish Thoroughbred Trust logo" class="h-28 w-auto"></div>
+      <p class="mt-5 font-serif italic text-xl text-white">Because every Irish thoroughbred matters.</p>
+    </div>
+    <div>
+      <h3 class="eyebrow text-white/50 mb-4">Explore</h3>
+      <ul class="space-y-2.5">
+        <li><a href="about.html" class="hover:text-white">About Us</a></li>
+        <li><a href="schemes.html" class="hover:text-white">Welfare Schemes</a></li>
+        <li><a href="schemes.html#apply" class="hover:text-white">Apply for Assistance</a></li>
+        <li><a href="support.html" class="hover:text-white">Support Us</a></li>
+        <li><a href="about.html#organisations" class="hover:text-white">Relevant Organisations</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="eyebrow text-white/50 mb-4">Get in touch</h3>
+      <ul class="space-y-2.5">
+        <li>General: <a href="mailto:info@itt.ie" class="text-white hover:underline">info@itt.ie</a></li>
+        <li>Welfare: <a href="mailto:welfare@itt.ie" class="text-white hover:underline">welfare@itt.ie</a></li>
+        <li>Finance: <a href="mailto:finance@itt.ie" class="text-white hover:underline">finance@itt.ie</a></li>
+      </ul>
+      <p class="mt-5 text-sm">Operating across the whole island of Ireland, North and South.</p>
+    </div>
+    <div>
+      <h3 class="eyebrow text-white/50 mb-4">Stay in touch</h3>
+      <p class="text-sm mb-4">News, events and updates on our work for the Irish thoroughbred.</p>
+      <form class="flex gap-2" onsubmit="event.preventDefault();this.innerHTML='<p class=&quot;text-white font-semibold&quot;>Thank you for signing up!</p>'">
+        <input type="email" required placeholder="Your email" class="w-full min-w-0 rounded-full px-4 py-2.5 text-ink text-sm">
+        <button class="bg-plum hover:bg-plum-light text-white font-semibold text-sm px-4 rounded-full shrink-0">Sign up</button>
+      </form>
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row gap-3 justify-between text-sm text-white/50">
+      <p>© <span id="yr"></span> Irish Thoroughbred Trust (ITT). Protect · Support · Celebrate.</p>
+      <p>Charity / company no: <span class="text-white/70">[to be added]</span></p>
+    </div>
+  </div>
+</footer>
+<script>
+  // Footer year, mobile menu toggle, scroll reveal animation
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  document.getElementById('menuBtn').onclick = () => document.getElementById('mobileMenu').classList.toggle('hidden');
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+<!-- Ireland outline (whole island), reused across the site via <use href="#ireland"> -->
+<svg width="0" height="0" class="absolute" aria-hidden="true"><symbol id="ireland" viewBox="0 0 100 131"><path d="M62.1 2.3 L70.1 8.1 L67.3 12.3 L75.9 8.1 L85.5 7.4 L92.2 19.4 L90.3 25.8 L99.4 33.9 L97.1 37.1 L94.9 39.7 L84.6 45.2 L81.7 47.5 L84.2 53.3 L87.4 67.2 L84.6 68.5 L86.5 70.4 L88.4 80.1 L85.5 85.6 L84.6 93.7 L81.3 100.8 L81.5 105.9 L70.5 107.6 L57.7 108.9 L52.9 113.0 L44.2 117.9 L40.4 122.7 L31.7 126.6 L15.0 129.2 L21.1 121.8 L14.4 126.0 L8.6 124.4 L19.2 116.3 L4.8 118.5 L4.8 114.0 L13.5 108.2 L1.9 108.2 L7.7 102.7 L15.4 102.7 L12.5 98.5 L23.1 92.1 L12.9 93.3 L22.1 84.0 L25.6 74.3 L29.8 70.4 L25.0 71.4 L7.7 66.2 L14.4 59.1 L19.2 53.3 L6.7 47.8 L9.6 37.1 L13.5 38.8 L24.0 36.2 L26.9 40.4 L39.4 37.1 L41.3 31.7 L46.1 26.8 L41.3 28.4 L35.0 26.5 L34.6 24.9 L35.6 22.6 L39.4 20.3 L43.8 9.7 L50.4 8.1 L56.7 5.8 L58.6 12.9 L59.6 5.5 Z"/></symbol></svg>
+
+<script>
+  // Donation widget: amount + frequency selection updates the button and impact text
+  const impact = { 10:'€10 helps towards feed and care for a horse in need.', 25:'€25 helps towards transport, so a horse in need reaches immediate veterinary care.', 50:'€50 helps towards a veterinary assessment for a vulnerable thoroughbred.', 100:'€100 helps fund treatment and ongoing welfare care.', 250:'€250 helps a thoroughbred on its journey to rehabilitation and a new home.' };
+  let amount = 25, freq = 'once';
+  const btn = document.getElementById('donateBtn'), imp = document.getElementById('impact');
+  function render(){ btn.textContent = `Donate €${amount}${freq==='monthly'?' monthly':''}`; imp.textContent = impact[amount] || `€${amount} makes a real difference to a vulnerable thoroughbred.`; }
+  document.querySelectorAll('.amt').forEach(b => b.onclick = () => {
+    document.querySelectorAll('.amt').forEach(x => x.classList.replace('border-forest','border-forest/15') || x.classList.remove('bg-forest-mist'));
+    document.querySelectorAll('.amt').forEach(x => x.classList.remove('bg-forest-mist'));
+    b.classList.replace('border-forest/15','border-forest'); b.classList.add('bg-forest-mist');
+    document.getElementById('custom').value=''; amount = +b.dataset.a; render(); });
+  document.getElementById('custom').oninput = e => { if (+e.target.value > 0) { amount = +e.target.value; render(); } };
+  document.querySelectorAll('#freq button').forEach(b => b.onclick = () => {
+    document.querySelectorAll('#freq button').forEach(x => x.className = 'py-2.5 rounded-full text-ink/70');
+    b.className = 'py-2.5 rounded-full bg-forest text-white'; freq = b.dataset.f; render(); });
+  btn.onclick = e => { e.preventDefault(); alert('Prototype: this button will connect to the payment provider (Stripe / PayPal) once chosen.'); };
+</script>
+</body>
+</html>

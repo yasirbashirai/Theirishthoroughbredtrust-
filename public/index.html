@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+<!-- Shared <head>: fonts, Tailwind (CDN for the prototype), brand colours from the ITT logo -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="images/itt-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: {
+      forest: { DEFAULT: '#1F4E2C', dark: '#143620', light: '#2F6B3E', mist: '#E8F0E9' },
+      plum:   { DEFAULT: '#5B2670', dark: '#3E1950', light: '#7A3F91', mist: '#F3ECF6' },
+      cream:  { DEFAULT: '#FAF7F0', deep: '#F2ECDF' },
+      ink:    '#24262B'
+    },
+    fontFamily: { serif: ['"Cormorant Garamond"','Georgia','serif'], sans: ['Manrope','system-ui','sans-serif'] }
+  } } }
+</script>
+<style>
+  body{font-family:Manrope,system-ui,sans-serif;color:#24262B;background:#FAF7F0}
+  .eyebrow{font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700}
+  .reveal{opacity:0;transform:translateY(18px);transition:all .8s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .thread{background:linear-gradient(90deg,transparent,#5B2670 20%,#1F4E2C 80%,transparent);height:2px}
+</style>
+
+<title>Irish Thoroughbred Trust | Protect · Support · Celebrate</title>
+<meta name="description" content="The Irish Thoroughbred Trust (ITT) celebrates the Irish thoroughbred, protects vulnerable horses and promotes their health and wellbeing throughout their lives.">
+</head>
+<body>
+<!-- Site header: logo, navigation, donate button, mobile menu -->
+<header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-forest/10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
+    <a href="index.html" class="flex items-center gap-3 shrink-0" aria-label="Irish Thoroughbred Trust home">
+      <img src="images/itt-icon.png" alt="" class="h-14 w-auto">
+      <span class="leading-none">
+        <span class="block font-serif font-bold text-forest text-[1.35rem] tracking-wide">Irish Thoroughbred</span>
+        <span class="block font-serif font-bold text-plum text-sm tracking-[.4em] mt-0.5">TRUST</span>
+      </span>
+    </a>
+    <nav class="hidden lg:flex items-center gap-8 text-[15px] font-semibold text-ink/80">
+      <a data-nav="index" aria-current="page" class="text-forest border-b-2 border-forest pb-1" href="index.html">Home</a>
+      <a data-nav="about" href="about.html" class="hover:text-forest">About Us</a>
+      <a data-nav="schemes" href="schemes.html" class="hover:text-forest">Welfare Schemes</a>
+      <a data-nav="support" href="support.html" class="hover:text-forest">Support Us</a>
+      <a data-nav="contact" href="contact.html" class="hover:text-forest">Contact</a>
+    </nav>
+    <div class="flex items-center gap-2">
+      <a href="support.html#donate" class="hidden sm:inline-flex items-center gap-2 bg-forest hover:bg-forest-dark text-white font-semibold px-5 py-2.5 rounded-full transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.5.8-1.3 2.3-2.5 4.4-2.5 3.6 0 5.7 3.8 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>
+        Donate
+      </a>
+      <button id="menuBtn" class="lg:hidden p-2 rounded-lg text-forest" aria-label="Open menu">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div id="mobileMenu" class="hidden lg:hidden border-t border-forest/10 bg-white">
+    <nav class="px-4 py-4 flex flex-col gap-1 font-semibold">
+      <a href="index.html" class="py-2">Home</a><a href="about.html" class="py-2">About Us</a>
+      <a href="schemes.html" class="py-2">Welfare Schemes</a><a href="support.html" class="py-2">Support Us</a>
+      <a href="contact.html" class="py-2">Contact</a>
+      <a href="support.html#donate" class="mt-2 text-center bg-forest text-white py-3 rounded-full">Donate</a>
+    </nav>
+  </div>
+</header>
+
+
+<main>
+  <!-- ===== HERO ===== -->
+  <section class="relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-20 lg:pt-20 lg:pb-28 grid lg:grid-cols-2 gap-12 items-center">
+      <div class="reveal">
+        <p class="eyebrow text-plum">Protect · Support · Celebrate</p>
+        <h1 class="font-serif font-bold text-forest text-5xl sm:text-6xl lg:text-7xl leading-[1.02] mt-5">Because every Irish thoroughbred matters.</h1>
+        <p class="mt-6 text-lg text-ink/75 max-w-xl leading-relaxed">The Irish Thoroughbred Trust is an independent social enterprise celebrating the Irish thoroughbred, promoting best practice and protecting the wellbeing of vulnerable horses, for their whole life.</p>
+        <div class="mt-9 flex flex-wrap gap-3">
+          <a href="support.html#donate" class="bg-forest hover:bg-forest-dark text-white font-semibold px-7 py-3.5 rounded-full transition">Make a Donation</a>
+          <a href="schemes.html" class="border-2 border-plum text-plum hover:bg-plum hover:text-white font-semibold px-7 py-3 rounded-full transition">Our Welfare Schemes</a>
+        </div>
+        <div class="mt-10 flex items-center gap-4 text-sm text-ink/60">
+          <svg class="w-9 h-11 text-forest shrink-0" viewBox="0 0 100 131" fill="currentColor"><use href="#ireland"/></svg>
+          <span>Working with the racing industry and trusted partners<br class="hidden sm:block"> across the whole island of Ireland.</span>
+        </div>
+      </div>
+      <div class="relative reveal">
+        <div class="absolute -top-8 -right-10 w-72 h-72 rounded-full bg-plum-mist"></div>
+        <div class="absolute -bottom-10 -left-8 w-56 h-56 rounded-full bg-forest-mist"></div>
+        <img src="images/bay-galloping.jpg" alt="A bay thoroughbred cantering through a green field" class="relative rounded-[2rem] w-full aspect-[4/3.3] object-cover shadow-2xl shadow-forest/20">
+        <div class="absolute -bottom-6 left-6 sm:left-10 bg-white rounded-2xl shadow-xl p-4 pr-6 flex items-center gap-4">
+          <img src="images/hand-muzzle.jpg" alt="" class="w-14 h-14 rounded-xl object-cover">
+          <div><p class="font-serif font-bold text-3xl text-forest leading-none">100%</p><p class="text-sm text-ink/70 mt-1">of your donation helps<br>vulnerable thoroughbreds</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WHO WE ARE + 3 OBJECTIVES ===== -->
+  <section class="bg-white py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="max-w-3xl reveal">
+        <p class="eyebrow text-plum">Welcome</p>
+        <h2 class="font-serif font-bold text-forest text-4xl sm:text-5xl mt-3 leading-tight">Dedicated to the Irish thoroughbred, from foalhood to life's end.</h2>
+        <p class="mt-6 text-lg text-ink/75 leading-relaxed">Working collaboratively with racing industry stakeholders and trusted partners across the island of Ireland, we support vulnerable thoroughbreds, promote evidence-based management and training practices, and encourage positive whole-life welfare outcomes.</p>
+      </div>
+      <div class="mt-14 grid md:grid-cols-3 gap-6">
+        <div class="reveal rounded-3xl bg-forest-mist p-8">
+          <div class="w-12 h-12 rounded-2xl bg-forest text-white grid place-items-center"><svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/></svg></div>
+          <h3 class="font-serif font-bold text-3xl text-forest mt-6">Protect</h3>
+          <p class="mt-3 text-ink/75 leading-relaxed">A safety net for vulnerable thoroughbreds that, through no fault of their owner, have fallen on hard times.</p>
+        </div>
+        <div class="reveal rounded-3xl bg-plum-mist p-8" style="transition-delay:.1s">
+          <div class="w-12 h-12 rounded-2xl bg-plum text-white grid place-items-center"><svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.5.8-1.3 2.3-2.5 4.4-2.5 3.6 0 5.7 3.8 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg></div>
+          <h3 class="font-serif font-bold text-3xl text-plum mt-6">Support</h3>
+          <p class="mt-3 text-ink/75 leading-relaxed">Funding urgent veterinary care, rehabilitation, retraining and rehoming, matched to each horse's needs.</p>
+        </div>
+        <div class="reveal rounded-3xl bg-cream-deep p-8" style="transition-delay:.2s">
+          <div class="w-12 h-12 rounded-2xl bg-forest-light text-white grid place-items-center"><svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.8L12 3z"/></svg></div>
+          <h3 class="font-serif font-bold text-3xl text-forest mt-6">Celebrate</h3>
+          <p class="mt-3 text-ink/75 leading-relaxed">Championing the magnificent Irish thoroughbred and the caring, passionate industry that produces it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WELFARE SCHEMES ===== -->
+  <section class="py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 reveal">
+        <div class="max-w-2xl">
+          <p class="eyebrow text-plum">Our Welfare Schemes</p>
+          <h2 class="font-serif font-bold text-forest text-4xl sm:text-5xl mt-3 leading-tight">Three schemes, one promise: no thoroughbred left behind.</h2>
+        </div>
+        <a href="schemes.html" class="font-semibold text-forest hover:text-plum shrink-0">View all schemes →</a>
+      </div>
+      <div class="mt-12 grid md:grid-cols-3 gap-6">
+        <a href="schemes.html#sns" class="reveal group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition">
+          <div class="overflow-hidden"><img src="images/grey-walking.jpg" alt="A grey horse walking towards the camera" class="w-full h-64 object-cover group-hover:scale-105 transition duration-700"></div>
+          <div class="p-7">
+            <span class="text-xs font-bold text-white bg-forest rounded-full px-3 py-1">SNS</span>
+            <h3 class="font-serif font-bold text-2xl text-forest mt-4">Safety Net Scheme</h3>
+            <p class="mt-2 text-ink/70">A safety net for vulnerable thoroughbreds that can no longer be cared for by their owners and cannot be rehomed through normal channels.</p>
+            <p class="mt-5 font-semibold text-plum">Learn more about the SNS →</p>
+          </div>
+        </a>
+        <a href="schemes.html#ewf" class="reveal group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition" style="transition-delay:.1s">
+          <div class="overflow-hidden"><img src="images/stable-13.jpg" alt="A chestnut horse looking out of stable 13" class="w-full h-64 object-cover object-[50%_45%] group-hover:scale-105 transition duration-700"></div>
+          <div class="p-7">
+            <span class="text-xs font-bold text-white bg-plum rounded-full px-3 py-1">EWF</span>
+            <h3 class="font-serif font-bold text-2xl text-forest mt-4">Emergency Welfare Fund</h3>
+            <p class="mt-2 text-ink/70">Financial assistance for thoroughbreds needing urgent veterinary care, treatment and ongoing welfare support.</p>
+            <p class="mt-5 font-semibold text-plum">Learn more about the EWF →</p>
+          </div>
+        </a>
+        <a href="schemes.html#cep" class="reveal group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition" style="transition-delay:.2s">
+          <div class="overflow-hidden"><img src="images/bw-headcollar.jpg" alt="A horse resting its head against its carer" class="w-full h-64 object-cover object-[50%_35%] group-hover:scale-105 transition duration-700"></div>
+          <div class="p-7">
+            <span class="text-xs font-bold text-white bg-forest-light rounded-full px-3 py-1">CEP</span>
+            <h3 class="font-serif font-bold text-2xl text-forest mt-4">Compassionate Euthanasia Programme</h3>
+            <p class="mt-2 text-ink/70">Supporting veterinary-led decisions when euthanasia is the kindest, most humane option for a thoroughbred.</p>
+            <p class="mt-5 font-semibold text-plum">Learn more about the CEP →</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== VISION BANNER ===== -->
+  <section class="relative bg-plum-dark text-white overflow-hidden">
+    <svg class="absolute -right-10 -top-10 h-[130%] text-white/5" viewBox="0 0 100 131" fill="currentColor"><use href="#ireland"/></svg>
+    <div class="relative max-w-5xl mx-auto px-4 sm:px-6 py-20 lg:py-28 text-center reveal">
+      <p class="eyebrow text-white/60">Our Vision</p>
+      <blockquote class="font-serif text-3xl sm:text-4xl lg:text-5xl leading-snug mt-6">“Every thoroughbred on the island of Ireland will enjoy <em class="text-[#C9E4C5]">dignity, respect, safety and care</em> throughout its life journey.”</blockquote>
+      <a href="about.html" class="inline-block mt-10 border border-white/40 hover:bg-white hover:text-plum-dark font-semibold px-7 py-3 rounded-full transition">About the Trust</a>
+    </div>
+  </section>
+
+  <!-- ===== EDUCATION & RESEARCH ===== -->
+  <section class="bg-white py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-14 items-center">
+      <div class="reveal grid grid-cols-5 gap-4">
+        <img src="images/paddock-horse.jpg" alt="A bay thoroughbred walking across a green paddock" class="col-span-3 rounded-3xl h-[26rem] w-full object-cover">
+        <div class="col-span-2 flex flex-col gap-4">
+          <img src="images/horse-being-led.jpg" alt="A thoroughbred being led by its carer" class="rounded-3xl h-[12.5rem] w-full object-cover">
+          <div class="rounded-3xl bg-forest text-white p-5 h-[12.5rem] flex flex-col justify-end">
+            <p class="font-serif text-4xl font-bold leading-none">20–30</p><p class="text-sm text-white/80 mt-2">years: the life expectancy of a thoroughbred. We care about all of them.</p>
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <p class="eyebrow text-plum">Education &amp; Research</p>
+        <h2 class="font-serif font-bold text-forest text-4xl sm:text-5xl mt-3 leading-tight">Better knowledge, better lives for every horse.</h2>
+        <p class="mt-6 text-lg text-ink/75 leading-relaxed">Discover the history and development of the thoroughbred, and how research, education and evidence-based management and training practices can improve their health, welfare and wellbeing throughout their lives.</p>
+        <p class="mt-4 text-lg text-ink/75 leading-relaxed">From understanding the breed to promoting best practice in horse care, ITT shares knowledge and encourages better outcomes for every thoroughbred, in collaboration with Dundalk Institute of Technology and our trusted partners.</p>
+        <a href="about.html#approach" class="inline-block mt-8 font-semibold text-forest hover:text-plum">Explore our approach →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DONATE BAND ===== -->
+  <section class="py-20 lg:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="reveal relative rounded-[2.5rem] overflow-hidden bg-forest text-white grid lg:grid-cols-2">
+        <div class="p-10 sm:p-14 lg:p-16">
+          <p class="eyebrow text-white/60">Support the Irish Thoroughbred</p>
+          <h2 class="font-serif font-bold text-4xl sm:text-5xl mt-3 leading-tight">Your kindness gives a horse its second chance.</h2>
+          <p class="mt-5 text-white/80 text-lg leading-relaxed">Every contribution helps us work towards better welfare outcomes and protect the future of the Irish thoroughbred. 100% of your donation goes to helping vulnerable thoroughbreds and promoting best practice in their care.</p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="support.html#donate" class="bg-white text-forest hover:bg-cream font-bold px-7 py-3.5 rounded-full transition">Donate Now</a>
+            <a href="support.html#member" class="border border-white/50 hover:bg-white/10 font-semibold px-7 py-3.5 rounded-full transition">Become a Member</a>
+          </div>
+        </div>
+        <div class="relative h-80 lg:h-auto"><img src="images/chestnut-closeup.jpg" alt="Close-up of a chestnut thoroughbred in a bridle" class="absolute inset-0 w-full h-full object-cover"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== RACING INDUSTRY APPROACH ===== -->
+  <section class="bg-white py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-14 items-center">
+      <div class="reveal order-2 lg:order-1">
+        <p class="eyebrow text-plum">Our Approach</p>
+        <h2 class="font-serif font-bold text-forest text-4xl sm:text-5xl mt-3 leading-tight">Proud supporters of Irish racing.</h2>
+        <p class="mt-6 text-lg text-ink/75 leading-relaxed">We are committed to celebrating the thoroughbred, supporting vulnerable horses and promoting best practice in their management. We encourage research, evidence-based training and management, and greater awareness of each horse's needs throughout its racing and post-racing career.</p>
+        <p class="mt-4 text-lg text-ink/75 leading-relaxed">Although we are an independent voice for the thoroughbred, we work collaboratively and positively with racing industry stakeholders to deliver our shared goals.</p>
+      </div>
+      <div class="reveal order-1 lg:order-2 relative">
+        <img src="images/two-horses-hillside.jpg" alt="Two horses grazing on an Irish hillside" class="rounded-[2rem] w-full h-[24rem] object-cover">
+        <div class="absolute -bottom-6 -left-4 sm:left-8 bg-plum text-white rounded-2xl px-6 py-4 shadow-xl max-w-xs">
+          <p class="font-serif italic text-xl leading-snug">“The voice of the Irish thoroughbred.”</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== NEWS + PARTNERS ===== -->
+  <section class="py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-3 gap-6">
+      <div class="reveal lg:col-span-2 rounded-3xl bg-white p-10 sm:p-12 flex flex-col sm:flex-row gap-8 items-center">
+        <img src="images/young-horse.jpg" alt="A young bay horse in a paddock" class="w-full sm:w-56 h-56 rounded-2xl object-cover">
+        <div>
+          <p class="eyebrow text-plum">Latest News &amp; Updates</p>
+          <h2 class="font-serif font-bold text-forest text-3xl sm:text-4xl mt-3">Stories, articles and announcements.</h2>
+          <p class="mt-4 text-ink/75">Updates from the Irish Thoroughbred Trust, keeping you informed of our latest developments and activities. Our first stories are coming soon.</p>
+          <a href="support.html#newsletter" class="inline-block mt-6 font-semibold text-forest hover:text-plum">Get updates by email →</a>
+        </div>
+      </div>
+      <div class="reveal rounded-3xl bg-white p-10 flex flex-col">
+        <p class="eyebrow text-plum">Our Partners</p>
+        <a href="https://www.festinalente.ie" target="_blank" rel="noopener" class="mt-6 block"><img src="images/festina-lente.png" alt="Festina Lente Enterprises" class="w-full max-w-[16rem]"></a>
+        <p class="mt-6 text-ink/70 text-sm">In collaboration with <strong class="text-forest">Dundalk Institute of Technology</strong> and trusted partners across the island of Ireland.</p>
+        <a href="about.html#organisations" class="mt-auto pt-6 font-semibold text-forest hover:text-plum">Relevant organisations →</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Site footer: logo, links, contact emails, area of operation -->
+<footer class="bg-forest-dark text-white/80">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-16 grid gap-12 md:grid-cols-2 lg:grid-cols-4">
+    <div class="lg:col-span-1">
+      <div class="bg-white rounded-2xl p-4 inline-block"><img src="images/itt-logo.png" alt="Irish Thoroughbred Trust logo" class="h-28 w-auto"></div>
+      <p class="mt-5 font-serif italic text-xl text-white">Because every Irish thoroughbred matters.</p>
+    </div>
+    <div>
+      <h3 class="eyebrow text-white/50 mb-4">Explore</h3>
+      <ul class="space-y-2.5">
+        <li><a href="about.html" class="hover:text-white">About Us</a></li>
+        <li><a href="schemes.html" class="hover:text-white">Welfare Schemes</a></li>
+        <li><a href="schemes.html#apply" class="hover:text-white">Apply for Assistance</a></li>
+        <li><a href="support.html" class="hover:text-white">Support Us</a></li>
+        <li><a href="about.html#organisations" class="hover:text-white">Relevant Organisations</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="eyebrow text-white/50 mb-4">Get in touch</h3>
+      <ul class="space-y-2.5">
+        <li>General: <a href="mailto:info@itt.ie" class="text-white hover:underline">info@itt.ie</a></li>
+        <li>Welfare: <a href="mailto:welfare@itt.ie" class="text-white hover:underline">welfare@itt.ie</a></li>
+        <li>Finance: <a href="mailto:finance@itt.ie" class="text-white hover:underline">finance@itt.ie</a></li>
+      </ul>
+      <p class="mt-5 text-sm">Operating across the whole island of Ireland, North and South.</p>
+    </div>
+    <div>
+      <h3 class="eyebrow text-white/50 mb-4">Stay in touch</h3>
+      <p class="text-sm mb-4">News, events and updates on our work for the Irish thoroughbred.</p>
+      <form class="flex gap-2" onsubmit="event.preventDefault();this.innerHTML='<p class=&quot;text-white font-semibold&quot;>Thank you for signing up!</p>'">
+        <input type="email" required placeholder="Your email" class="w-full min-w-0 rounded-full px-4 py-2.5 text-ink text-sm">
+        <button class="bg-plum hover:bg-plum-light text-white font-semibold text-sm px-4 rounded-full shrink-0">Sign up</button>
+      </form>
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row gap-3 justify-between text-sm text-white/50">
+      <p>© <span id="yr"></span> Irish Thoroughbred Trust (ITT). Protect · Support · Celebrate.</p>
+      <p>Charity / company no: <span class="text-white/70">[to be added]</span></p>
+    </div>
+  </div>
+</footer>
+<script>
+  // Footer year, mobile menu toggle, scroll reveal animation
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  document.getElementById('menuBtn').onclick = () => document.getElementById('mobileMenu').classList.toggle('hidden');
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+<!-- Ireland outline (whole island), reused across the site via <use href="#ireland"> -->
+<svg width="0" height="0" class="absolute" aria-hidden="true"><symbol id="ireland" viewBox="0 0 100 131"><path d="M62.1 2.3 L70.1 8.1 L67.3 12.3 L75.9 8.1 L85.5 7.4 L92.2 19.4 L90.3 25.8 L99.4 33.9 L97.1 37.1 L94.9 39.7 L84.6 45.2 L81.7 47.5 L84.2 53.3 L87.4 67.2 L84.6 68.5 L86.5 70.4 L88.4 80.1 L85.5 85.6 L84.6 93.7 L81.3 100.8 L81.5 105.9 L70.5 107.6 L57.7 108.9 L52.9 113.0 L44.2 117.9 L40.4 122.7 L31.7 126.6 L15.0 129.2 L21.1 121.8 L14.4 126.0 L8.6 124.4 L19.2 116.3 L4.8 118.5 L4.8 114.0 L13.5 108.2 L1.9 108.2 L7.7 102.7 L15.4 102.7 L12.5 98.5 L23.1 92.1 L12.9 93.3 L22.1 84.0 L25.6 74.3 L29.8 70.4 L25.0 71.4 L7.7 66.2 L14.4 59.1 L19.2 53.3 L6.7 47.8 L9.6 37.1 L13.5 38.8 L24.0 36.2 L26.9 40.4 L39.4 37.1 L41.3 31.7 L46.1 26.8 L41.3 28.4 L35.0 26.5 L34.6 24.9 L35.6 22.6 L39.4 20.3 L43.8 9.7 L50.4 8.1 L56.7 5.8 L58.6 12.9 L59.6 5.5 Z"/></symbol></svg>
+
+</body>
+</html>
