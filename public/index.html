@@ -25,14 +25,50 @@
   .reveal{opacity:0;transform:translateY(18px);transition:all .8s cubic-bezier(.2,.7,.2,1)}
   .reveal.in{opacity:1;transform:none}
   .thread{background:linear-gradient(90deg,transparent,#5B2670 20%,#1F4E2C 80%,transparent);height:2px}
+  /* nav + dropdowns */
+  .navlink{padding:.5rem .8rem;border-radius:999px;transition:.2s}
+  .navlink:hover,.navlink.active{color:#1F4E2C;background:#E8F0E9}
+  .dd{position:relative}
+  .ddmenu{position:absolute;top:calc(100% + 10px);left:50%;transform:translate(-50%,8px);min-width:260px;background:#fff;border-radius:1.25rem;padding:.5rem;box-shadow:0 20px 50px -12px rgba(20,54,32,.25);opacity:0;visibility:hidden;transition:.25s}
+  .ddmenu::before{content:"";position:absolute;inset:-14px 0 auto;height:14px}
+  .dd:hover .ddmenu,.dd:focus-within .ddmenu{opacity:1;visibility:visible;transform:translate(-50%,0)}
+  .ddmenu a{display:block;padding:.75rem 1rem;border-radius:.9rem}
+  .ddmenu a:hover{background:#FAF7F0}
+  .ddmenu b{display:block;color:#1F4E2C}
+  .ddmenu span{display:block;font-weight:500;font-size:.8rem;color:#24262B99;margin-top:2px}
+  .mlink{display:block;padding:.8rem 1rem;border-radius:.9rem;background:#FAF7F0}
+  /* motion */
+  .reveal-l{opacity:0;transform:translateX(-30px);transition:all .9s cubic-bezier(.2,.7,.2,1)}
+  .reveal-r{opacity:0;transform:translateX(30px);transition:all .9s cubic-bezier(.2,.7,.2,1)}
+  .reveal-l.in,.reveal-r.in{opacity:1;transform:none}
+  .zoom-in{opacity:0;transform:scale(.94);transition:all 1s cubic-bezier(.2,.7,.2,1)}.zoom-in.in{opacity:1;transform:none}
+  @keyframes marquee{to{transform:translateX(-50%)}}
+  .marquee{display:flex;width:max-content;animation:marquee 38s linear infinite}
+  .marquee:hover{animation-play-state:paused}
+  @keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.18)}}
+  .heartbeat{animation:beat 2.4s ease-in-out infinite}
+  .shine{position:relative;overflow:hidden}
+  .shine::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);animation:shine 4s ease-in-out infinite}
+  @keyframes shine{60%,100%{transform:translateX(120%)}}
+  @keyframes floaty{50%{transform:translateY(-10px)}}
+  .floaty{animation:floaty 5s ease-in-out infinite}
+  .draw path{stroke-dasharray:1600;stroke-dashoffset:1600;transition:stroke-dashoffset 2.2s ease}
+  .draw.in path{stroke-dashoffset:0}
+  .tilt{transition:transform .3s ease;transform-style:preserve-3d}
+  .grain{background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:4px 4px}
+  .acc-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+  .acc.open .acc-body{grid-template-rows:1fr}
+  .acc.open .acc-icon{transform:rotate(45deg)}
+  @media (prefers-reduced-motion:reduce){.reveal,.reveal-l,.reveal-r,.zoom-in{opacity:1;transform:none}.marquee,.heartbeat,.shine::after,.floaty{animation:none}}
 </style>
 
 <title>Irish Thoroughbred Trust | Protect · Support · Celebrate</title>
 <meta name="description" content="The Irish Thoroughbred Trust (ITT) celebrates the Irish thoroughbred, protects vulnerable horses and promotes their health and wellbeing throughout their lives.">
 </head>
 <body>
-<!-- Site header: logo, navigation, donate button, mobile menu -->
-<header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-forest/10">
+<!-- Site header: scroll progress, logo, dropdown navigation, donate button, mobile menu -->
+<div id="progress" class="fixed top-0 left-0 h-[3px] z-[60] bg-gradient-to-r from-plum via-plum-light to-forest-light" style="width:0"></div>
+<header id="siteHeader" class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-forest/10 transition-shadow">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
     <a href="index.html" class="flex items-center gap-3 shrink-0" aria-label="Irish Thoroughbred Trust home">
       <img src="images/itt-icon.png" alt="" class="h-14 w-auto">
@@ -41,16 +77,38 @@
         <span class="block font-serif font-bold text-plum text-sm tracking-[.4em] mt-0.5">TRUST</span>
       </span>
     </a>
-    <nav class="hidden lg:flex items-center gap-8 text-[15px] font-semibold text-ink/80">
-      <a data-nav="index" aria-current="page" class="text-forest border-b-2 border-forest pb-1" href="index.html">Home</a>
-      <a data-nav="about" href="about.html" class="hover:text-forest">About Us</a>
-      <a data-nav="schemes" href="schemes.html" class="hover:text-forest">Welfare Schemes</a>
-      <a data-nav="support" href="support.html" class="hover:text-forest">Support Us</a>
-      <a data-nav="contact" href="contact.html" class="hover:text-forest">Contact</a>
+
+    <nav class="hidden lg:flex items-center gap-1 text-[15px] font-semibold text-ink/80">
+      <a data-nav="index" href="index.html" class="navlink">Home</a>
+      <div class="dd">
+        <button class="navlink" data-group="about faq">About <svg class="w-3.5 h-3.5 inline -mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="ddmenu">
+          <a href="about.html"><b>About Us</b><span>Our story, vision, mission &amp; values</span></a>
+          <a href="faq.html"><b>FAQs</b><span>Answers to common questions</span></a>
+        </div>
+      </div>
+      <div class="dd">
+        <button class="navlink" data-group="schemes apply education">Our Work <svg class="w-3.5 h-3.5 inline -mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="ddmenu ddwide">
+          <a href="schemes.html"><b>Welfare Schemes</b><span>SNS, EWF &amp; CEP explained</span></a>
+          <a href="apply.html"><b>Apply for Help</b><span>Check eligibility in 1 minute</span></a>
+          <a href="education.html"><b>Education &amp; Research</b><span>Whole-life care for the thoroughbred</span></a>
+        </div>
+      </div>
+      <a data-nav="news" href="news.html" class="navlink">News &amp; Events</a>
+      <div class="dd">
+        <button class="navlink" data-group="get-involved donate">Get Involved <svg class="w-3.5 h-3.5 inline -mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="ddmenu">
+          <a href="get-involved.html"><b>Ways to Help</b><span>Membership, volunteering, fundraising</span></a>
+          <a href="donate.html"><b>Donate</b><span>100% goes to the horses</span></a>
+        </div>
+      </div>
+      <a data-nav="contact" href="contact.html" class="navlink">Contact</a>
     </nav>
+
     <div class="flex items-center gap-2">
-      <a href="support.html#donate" class="hidden sm:inline-flex items-center gap-2 bg-forest hover:bg-forest-dark text-white font-semibold px-5 py-2.5 rounded-full transition">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.5.8-1.3 2.3-2.5 4.4-2.5 3.6 0 5.7 3.8 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>
+      <a href="donate.html" class="hidden sm:inline-flex items-center gap-2 bg-forest hover:bg-forest-dark text-white font-semibold px-5 py-2.5 rounded-full transition shine">
+        <svg class="w-4 h-4 heartbeat" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.5.8-1.3 2.3-2.5 4.4-2.5 3.6 0 5.7 3.8 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>
         Donate
       </a>
       <button id="menuBtn" class="lg:hidden p-2 rounded-lg text-forest" aria-label="Open menu">
@@ -58,12 +116,16 @@
       </button>
     </div>
   </div>
-  <div id="mobileMenu" class="hidden lg:hidden border-t border-forest/10 bg-white">
-    <nav class="px-4 py-4 flex flex-col gap-1 font-semibold">
-      <a href="index.html" class="py-2">Home</a><a href="about.html" class="py-2">About Us</a>
-      <a href="schemes.html" class="py-2">Welfare Schemes</a><a href="support.html" class="py-2">Support Us</a>
-      <a href="contact.html" class="py-2">Contact</a>
-      <a href="support.html#donate" class="mt-2 text-center bg-forest text-white py-3 rounded-full">Donate</a>
+
+  <!-- Mobile menu -->
+  <div id="mobileMenu" class="hidden lg:hidden border-t border-forest/10 bg-white max-h-[80vh] overflow-y-auto">
+    <nav class="px-4 py-4 grid grid-cols-2 gap-2 font-semibold text-[15px]">
+      <a href="index.html" class="mlink">Home</a><a href="about.html" class="mlink">About Us</a>
+      <a href="schemes.html" class="mlink">Welfare Schemes</a><a href="apply.html" class="mlink">Apply for Help</a>
+      <a href="education.html" class="mlink">Education</a><a href="news.html" class="mlink">News &amp; Events</a>
+      <a href="get-involved.html" class="mlink">Get Involved</a><a href="faq.html" class="mlink">FAQs</a>
+      <a href="contact.html" class="mlink">Contact</a>
+      <a href="donate.html" class="mlink !bg-forest !text-white text-center">Donate</a>
     </nav>
   </div>
 </header>
@@ -78,7 +140,7 @@
         <h1 class="font-serif font-bold text-forest text-5xl sm:text-6xl lg:text-7xl leading-[1.02] mt-5">Because every Irish thoroughbred matters.</h1>
         <p class="mt-6 text-lg text-ink/75 max-w-xl leading-relaxed">The Irish Thoroughbred Trust is an independent social enterprise celebrating the Irish thoroughbred, promoting best practice and protecting the wellbeing of vulnerable horses, for their whole life.</p>
         <div class="mt-9 flex flex-wrap gap-3">
-          <a href="support.html#donate" class="bg-forest hover:bg-forest-dark text-white font-semibold px-7 py-3.5 rounded-full transition">Make a Donation</a>
+          <a href="donate.html" class="bg-forest hover:bg-forest-dark text-white font-semibold px-7 py-3.5 rounded-full transition">Make a Donation</a>
           <a href="schemes.html" class="border-2 border-plum text-plum hover:bg-plum hover:text-white font-semibold px-7 py-3 rounded-full transition">Our Welfare Schemes</a>
         </div>
         <div class="mt-10 flex items-center gap-4 text-sm text-ink/60">
@@ -86,14 +148,31 @@
           <span>Working with the racing industry and trusted partners<br class="hidden sm:block"> across the whole island of Ireland.</span>
         </div>
       </div>
-      <div class="relative reveal">
+      <div class="relative zoom-in">
         <div class="absolute -top-8 -right-10 w-72 h-72 rounded-full bg-plum-mist"></div>
         <div class="absolute -bottom-10 -left-8 w-56 h-56 rounded-full bg-forest-mist"></div>
         <img src="images/bay-galloping.jpg" alt="A bay thoroughbred cantering through a green field" class="relative rounded-[2rem] w-full aspect-[4/3.3] object-cover shadow-2xl shadow-forest/20">
-        <div class="absolute -bottom-6 left-6 sm:left-10 bg-white rounded-2xl shadow-xl p-4 pr-6 flex items-center gap-4">
+        <div class="floaty absolute -bottom-6 left-6 sm:left-10 bg-white rounded-2xl shadow-xl p-4 pr-6 flex items-center gap-4">
           <img src="images/hand-muzzle.jpg" alt="" class="w-14 h-14 rounded-xl object-cover">
           <div><p class="font-serif font-bold text-3xl text-forest leading-none">100%</p><p class="text-sm text-ink/70 mt-1">of your donation helps<br>vulnerable thoroughbreds</p></div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== COUNTERS + MARQUEE ===== -->
+  <section class="bg-forest text-white relative overflow-hidden">
+    <div class="grain absolute inset-0"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 py-12 grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+      <div><p class="font-serif font-bold text-5xl sm:text-6xl"><span data-count="3">0</span></p><p class="text-white/75 mt-1 text-sm">welfare schemes</p></div>
+      <div><p class="font-serif font-bold text-5xl sm:text-6xl"><span data-count="32">0</span></p><p class="text-white/75 mt-1 text-sm">counties, North &amp; South</p></div>
+      <div><p class="font-serif font-bold text-5xl sm:text-6xl"><span data-count="30">0</span></p><p class="text-white/75 mt-1 text-sm">years of life we care about</p></div>
+      <div><p class="font-serif font-bold text-5xl sm:text-6xl"><span data-count="100" data-suffix="%">0</span></p><p class="text-white/75 mt-1 text-sm">of donations to the horses</p></div>
+    </div>
+    <div class="relative border-t border-white/10 py-4 overflow-hidden">
+      <div class="marquee font-serif italic text-2xl text-white/80 gap-12 whitespace-nowrap">
+        <span>The voice of the Irish thoroughbred</span><span class="text-[#C9E4C5]">✦</span><span>Celebrating, advocating and protecting the Irish thoroughbred</span><span class="text-[#C9E4C5]">✦</span><span>…because every single Irish thoroughbred matters</span><span class="text-[#C9E4C5]">✦</span>
+        <span>The voice of the Irish thoroughbred</span><span class="text-[#C9E4C5]">✦</span><span>Celebrating, advocating and protecting the Irish thoroughbred</span><span class="text-[#C9E4C5]">✦</span><span>…because every single Irish thoroughbred matters</span><span class="text-[#C9E4C5]">✦</span>
       </div>
     </div>
   </section>
@@ -137,7 +216,7 @@
         <a href="schemes.html" class="font-semibold text-forest hover:text-plum shrink-0">View all schemes →</a>
       </div>
       <div class="mt-12 grid md:grid-cols-3 gap-6">
-        <a href="schemes.html#sns" class="reveal group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition">
+        <a href="schemes.html#sns" class="reveal tilt group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition">
           <div class="overflow-hidden"><img src="images/grey-walking.jpg" alt="A grey horse walking towards the camera" class="w-full h-64 object-cover group-hover:scale-105 transition duration-700"></div>
           <div class="p-7">
             <span class="text-xs font-bold text-white bg-forest rounded-full px-3 py-1">SNS</span>
@@ -146,7 +225,7 @@
             <p class="mt-5 font-semibold text-plum">Learn more about the SNS →</p>
           </div>
         </a>
-        <a href="schemes.html#ewf" class="reveal group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition" style="transition-delay:.1s">
+        <a href="schemes.html#ewf" class="reveal tilt group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition" style="transition-delay:.1s">
           <div class="overflow-hidden"><img src="images/stable-13.jpg" alt="A chestnut horse looking out of stable 13" class="w-full h-64 object-cover object-[50%_45%] group-hover:scale-105 transition duration-700"></div>
           <div class="p-7">
             <span class="text-xs font-bold text-white bg-plum rounded-full px-3 py-1">EWF</span>
@@ -155,7 +234,7 @@
             <p class="mt-5 font-semibold text-plum">Learn more about the EWF →</p>
           </div>
         </a>
-        <a href="schemes.html#cep" class="reveal group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition" style="transition-delay:.2s">
+        <a href="schemes.html#cep" class="reveal tilt group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition" style="transition-delay:.2s">
           <div class="overflow-hidden"><img src="images/bw-headcollar.jpg" alt="A horse resting its head against its carer" class="w-full h-64 object-cover object-[50%_35%] group-hover:scale-105 transition duration-700"></div>
           <div class="p-7">
             <span class="text-xs font-bold text-white bg-forest-light rounded-full px-3 py-1">CEP</span>
@@ -165,6 +244,55 @@
           </div>
         </a>
       </div>
+    </div>
+  </section>
+
+  <!-- ===== LIFE JOURNEY (interactive timeline) ===== -->
+  <section class="bg-white py-20 lg:py-28 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-3xl mx-auto reveal">
+        <p class="eyebrow text-plum">A whole-life promise</p>
+        <h2 class="font-serif font-bold text-forest text-4xl sm:text-5xl mt-3 leading-tight">Every stage of the journey matters.</h2>
+        <p class="mt-4 text-lg text-ink/70">A thoroughbred can live 20 to 30 years. Racing is just one chapter. Tap each stage to see how ITT helps.</p>
+      </div>
+      <!-- stage buttons on a "racing rail" -->
+      <div class="relative mt-12 reveal">
+        <div class="absolute left-0 right-0 top-6 h-1 bg-forest-mist rounded-full hidden sm:block"></div>
+        <div id="railFill" class="absolute left-0 top-6 h-1 bg-gradient-to-r from-forest to-plum rounded-full hidden sm:block transition-all duration-700" style="width:10%"></div>
+        <div class="relative grid grid-cols-5 gap-2" id="stages">
+          <button data-i="0" class="stage group flex flex-col items-center gap-3"><span class="dot w-12 h-12 rounded-full border-4 border-white bg-forest text-white font-bold grid place-items-center shadow-lg transition">1</span><span class="text-xs sm:text-sm font-bold text-forest">Foal</span></button>
+          <button data-i="1" class="stage group flex flex-col items-center gap-3"><span class="dot w-12 h-12 rounded-full border-4 border-white bg-forest-mist text-forest font-bold grid place-items-center shadow-lg transition">2</span><span class="text-xs sm:text-sm font-bold text-ink/60">Racing</span></button>
+          <button data-i="2" class="stage group flex flex-col items-center gap-3"><span class="dot w-12 h-12 rounded-full border-4 border-white bg-forest-mist text-forest font-bold grid place-items-center shadow-lg transition">3</span><span class="text-xs sm:text-sm font-bold text-ink/60">Leaving racing</span></button>
+          <button data-i="3" class="stage group flex flex-col items-center gap-3"><span class="dot w-12 h-12 rounded-full border-4 border-white bg-forest-mist text-forest font-bold grid place-items-center shadow-lg transition">4</span><span class="text-xs sm:text-sm font-bold text-ink/60">Second career</span></button>
+          <button data-i="4" class="stage group flex flex-col items-center gap-3"><span class="dot w-12 h-12 rounded-full border-4 border-white bg-forest-mist text-forest font-bold grid place-items-center shadow-lg transition">5</span><span class="text-xs sm:text-sm font-bold text-ink/60">Golden years</span></button>
+        </div>
+      </div>
+      <!-- stage panel -->
+      <div class="mt-12 grid lg:grid-cols-2 gap-10 items-center rounded-[2rem] bg-cream p-6 sm:p-10">
+        <div class="relative h-80 rounded-3xl overflow-hidden">
+          <img id="stageImg" src="images/young-horse.jpg" alt="" class="absolute inset-0 w-full h-full object-cover transition duration-700">
+        </div>
+        <div id="stageText" class="transition duration-500">
+          <p id="stageAge" class="eyebrow text-plum">Birth to 2 years</p>
+          <h3 id="stageTitle" class="font-serif font-bold text-forest text-4xl mt-3">A strong start</h3>
+          <p id="stageBody" class="mt-4 text-lg text-ink/75 leading-relaxed"></p>
+          <p class="mt-6 rounded-2xl bg-white p-5 text-forest"><b>How ITT helps: </b><span id="stageHelp"></span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FIND THE RIGHT HELP (quick picker) ===== -->
+  <section class="py-20 lg:py-24">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center reveal">
+      <p class="eyebrow text-plum">Find the right help</p>
+      <h2 class="font-serif font-bold text-forest text-4xl sm:text-5xl mt-3">What is happening with the horse?</h2>
+      <div class="mt-10 grid sm:grid-cols-3 gap-4 text-left">
+        <a href="schemes.html#sns" class="tilt group rounded-3xl bg-white p-7 hover:bg-forest hover:text-white transition-colors"><p class="text-3xl">🏡</p><p class="font-serif font-bold text-2xl mt-3 text-forest group-hover:text-white">The owner can no longer care for it</p><p class="mt-2 text-sm opacity-70">Safety Net Scheme →</p></a>
+        <a href="schemes.html#ewf" class="tilt group rounded-3xl bg-white p-7 hover:bg-plum hover:text-white transition-colors"><p class="text-3xl">🩺</p><p class="font-serif font-bold text-2xl mt-3 text-forest group-hover:text-white">It needs urgent veterinary care</p><p class="mt-2 text-sm opacity-70">Emergency Welfare Fund →</p></a>
+        <a href="schemes.html#cep" class="tilt group rounded-3xl bg-white p-7 hover:bg-forest-light hover:text-white transition-colors"><p class="text-3xl">🕊️</p><p class="font-serif font-bold text-2xl mt-3 text-forest group-hover:text-white">Its quality of life won't improve</p><p class="mt-2 text-sm opacity-70">Compassionate Euthanasia →</p></a>
+      </div>
+      <a href="apply.html" class="inline-flex items-center gap-2 mt-10 bg-forest hover:bg-forest-dark text-white font-semibold px-7 py-3.5 rounded-full shine">Take the 1-minute eligibility check →</a>
     </div>
   </section>
 
@@ -195,7 +323,7 @@
         <h2 class="font-serif font-bold text-forest text-4xl sm:text-5xl mt-3 leading-tight">Better knowledge, better lives for every horse.</h2>
         <p class="mt-6 text-lg text-ink/75 leading-relaxed">Discover the history and development of the thoroughbred, and how research, education and evidence-based management and training practices can improve their health, welfare and wellbeing throughout their lives.</p>
         <p class="mt-4 text-lg text-ink/75 leading-relaxed">From understanding the breed to promoting best practice in horse care, ITT shares knowledge and encourages better outcomes for every thoroughbred, in collaboration with Dundalk Institute of Technology and our trusted partners.</p>
-        <a href="about.html#approach" class="inline-block mt-8 font-semibold text-forest hover:text-plum">Explore our approach →</a>
+        <a href="education.html" class="inline-block mt-8 font-semibold text-forest hover:text-plum">Explore Education &amp; Research →</a>
       </div>
     </div>
   </section>
@@ -209,8 +337,8 @@
           <h2 class="font-serif font-bold text-4xl sm:text-5xl mt-3 leading-tight">Your kindness gives a horse its second chance.</h2>
           <p class="mt-5 text-white/80 text-lg leading-relaxed">Every contribution helps us work towards better welfare outcomes and protect the future of the Irish thoroughbred. 100% of your donation goes to helping vulnerable thoroughbreds and promoting best practice in their care.</p>
           <div class="mt-8 flex flex-wrap gap-3">
-            <a href="support.html#donate" class="bg-white text-forest hover:bg-cream font-bold px-7 py-3.5 rounded-full transition">Donate Now</a>
-            <a href="support.html#member" class="border border-white/50 hover:bg-white/10 font-semibold px-7 py-3.5 rounded-full transition">Become a Member</a>
+            <a href="donate.html" class="bg-white text-forest hover:bg-cream font-bold px-7 py-3.5 rounded-full transition">Donate Now</a>
+            <a href="get-involved.html#membership" class="border border-white/50 hover:bg-white/10 font-semibold px-7 py-3.5 rounded-full transition">Become a Member</a>
           </div>
         </div>
         <div class="relative h-80 lg:h-auto"><img src="images/chestnut-closeup.jpg" alt="Close-up of a chestnut thoroughbred in a bridle" class="absolute inset-0 w-full h-full object-cover"></div>
@@ -245,7 +373,7 @@
           <p class="eyebrow text-plum">Latest News &amp; Updates</p>
           <h2 class="font-serif font-bold text-forest text-3xl sm:text-4xl mt-3">Stories, articles and announcements.</h2>
           <p class="mt-4 text-ink/75">Updates from the Irish Thoroughbred Trust, keeping you informed of our latest developments and activities. Our first stories are coming soon.</p>
-          <a href="support.html#newsletter" class="inline-block mt-6 font-semibold text-forest hover:text-plum">Get updates by email →</a>
+          <a href="news.html#newsletter" class="inline-block mt-6 font-semibold text-forest hover:text-plum">Get updates by email →</a>
         </div>
       </div>
       <div class="reveal rounded-3xl bg-white p-10 flex flex-col">
@@ -270,9 +398,11 @@
       <ul class="space-y-2.5">
         <li><a href="about.html" class="hover:text-white">About Us</a></li>
         <li><a href="schemes.html" class="hover:text-white">Welfare Schemes</a></li>
-        <li><a href="schemes.html#apply" class="hover:text-white">Apply for Assistance</a></li>
-        <li><a href="support.html" class="hover:text-white">Support Us</a></li>
-        <li><a href="about.html#organisations" class="hover:text-white">Relevant Organisations</a></li>
+        <li><a href="apply.html" class="hover:text-white">Apply for Help</a></li>
+        <li><a href="education.html" class="hover:text-white">Education &amp; Research</a></li>
+        <li><a href="news.html" class="hover:text-white">News &amp; Events</a></li>
+        <li><a href="get-involved.html" class="hover:text-white">Get Involved</a></li>
+        <li><a href="faq.html" class="hover:text-white">FAQs</a></li>
       </ul>
     </div>
     <div>
@@ -300,16 +430,71 @@
     </div>
   </div>
 </footer>
-<script>
-  // Footer year, mobile menu toggle, scroll reveal animation
-  document.getElementById('yr').textContent = new Date().getFullYear();
-  document.getElementById('menuBtn').onclick = () => document.getElementById('mobileMenu').classList.toggle('hidden');
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-</script>
 
 <!-- Ireland outline (whole island), reused across the site via <use href="#ireland"> -->
 <svg width="0" height="0" class="absolute" aria-hidden="true"><symbol id="ireland" viewBox="0 0 100 131"><path d="M62.1 2.3 L70.1 8.1 L67.3 12.3 L75.9 8.1 L85.5 7.4 L92.2 19.4 L90.3 25.8 L99.4 33.9 L97.1 37.1 L94.9 39.7 L84.6 45.2 L81.7 47.5 L84.2 53.3 L87.4 67.2 L84.6 68.5 L86.5 70.4 L88.4 80.1 L85.5 85.6 L84.6 93.7 L81.3 100.8 L81.5 105.9 L70.5 107.6 L57.7 108.9 L52.9 113.0 L44.2 117.9 L40.4 122.7 L31.7 126.6 L15.0 129.2 L21.1 121.8 L14.4 126.0 L8.6 124.4 L19.2 116.3 L4.8 118.5 L4.8 114.0 L13.5 108.2 L1.9 108.2 L7.7 102.7 L15.4 102.7 L12.5 98.5 L23.1 92.1 L12.9 93.3 L22.1 84.0 L25.6 74.3 L29.8 70.4 L25.0 71.4 L7.7 66.2 L14.4 59.1 L19.2 53.3 L6.7 47.8 L9.6 37.1 L13.5 38.8 L24.0 36.2 L26.9 40.4 L39.4 37.1 L41.3 31.7 L46.1 26.8 L41.3 28.4 L35.0 26.5 L34.6 24.9 L35.6 22.6 L39.4 20.3 L43.8 9.7 L50.4 8.1 L56.7 5.8 L58.6 12.9 L59.6 5.5 Z"/></symbol></svg>
+<!-- Back-to-top button -->
+<button id="toTop" aria-label="Back to top" class="fixed bottom-6 right-6 z-40 w-12 h-12 rounded-full bg-plum text-white shadow-xl grid place-items-center opacity-0 pointer-events-none transition">
+  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+<script>
+{ // ---- Shared site interactions (block-scoped so names don't clash) ----
+  // Footer year
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  // Mobile menu toggle
+  document.getElementById('menuBtn').onclick = () => document.getElementById('mobileMenu').classList.toggle('hidden');
+  // Highlight current page in nav (including dropdown parents)
+  const page = location.pathname.split('/').pop().replace('.html','') || 'index';
+  document.querySelectorAll('[data-nav]').forEach(a => { if (a.dataset.nav === page) a.classList.add('active'); });
+  document.querySelectorAll('[data-group]').forEach(b => { if (b.dataset.group.split(' ').includes(page)) b.classList.add('active'); });
+  // Scroll progress bar, header shadow and back-to-top visibility
+  const bar = document.getElementById('progress'), hdr = document.getElementById('siteHeader'), toTop = document.getElementById('toTop');
+  addEventListener('scroll', () => {
+    const h = document.documentElement, p = h.scrollTop / (h.scrollHeight - h.clientHeight);
+    bar.style.width = (p * 100) + '%';
+    hdr.classList.toggle('shadow-lg', h.scrollTop > 20);
+    toTop.classList.toggle('opacity-0', h.scrollTop < 600); toTop.classList.toggle('pointer-events-none', h.scrollTop < 600);
+  }, { passive: true });
+  toTop.onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
+  // Reveal-on-scroll animations
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.reveal,.reveal-l,.reveal-r,.zoom-in,.draw').forEach(el => io.observe(el));
+  // Animated number counters: <span data-count="32" data-suffix="%">
+  const co = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; co.unobserve(e.target);
+    const el = e.target, end = +el.dataset.count, t0 = performance.now(), dur = 1600;
+    const step = t => { const k = Math.min((t - t0) / dur, 1), v = Math.round(end * (1 - Math.pow(1 - k, 3))); el.textContent = v + (el.dataset.suffix || ''); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }), { threshold: .5 });
+  document.querySelectorAll('[data-count]').forEach(el => co.observe(el));
+  // Gentle 3D tilt on cards with .tilt
+  document.querySelectorAll('.tilt').forEach(c => {
+    c.addEventListener('mousemove', e => { const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; c.style.transform = `perspective(900px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg)`; });
+    c.addEventListener('mouseleave', () => c.style.transform = '');
+  });
+  // Accordions: .acc > .acc-head + .acc-body
+  document.querySelectorAll('.acc-head').forEach(h => h.onclick = () => h.parentElement.classList.toggle('open'));
+}
+</script>
 
+<script>
+  // Life-journey timeline: click a stage to swap image + text
+  const J = [
+    {img:'young-horse.jpg', age:'Birth to 2 years', t:'A strong start', b:'Ireland breeds some of the finest thoroughbreds in the world. Good nutrition, handling and care in the early years shape a horse\'s whole life.', h:'Promoting evidence-based best practice in breeding, rearing and early training.'},
+    {img:'racing-hooves.jpg', age:'Around 2 to 6 years', t:'The racing chapter', b:'The thoroughbred is an incredible athlete, cared for by a passionate industry that employs thousands of people across the island of Ireland.', h:'Working positively with racing stakeholders to champion welfare at every stage of a racing career.'},
+    {img:'horse-being-led.jpg', age:'The transition', t:'Stepping out of racing', b:'Owners and trainers make proper arrangements for a horse\'s first step out of training. Sometimes, through no fault of their own, the second step goes wrong.', h:'The Safety Net Scheme supports thoroughbreds that can no longer be cared for and cannot be rehomed through normal channels.'},
+    {img:'child-riding.jpg', age:'A new purpose', t:'A second career', b:'With the right rehabilitation and retraining, thoroughbreds thrive in new roles, from leisure riding to equine-assisted therapy.', h:'Funding rehabilitation, retraining and rehoming with our trusted partners.'},
+    {img:'two-horses-hillside.jpg', age:'Up to 20 to 30 years', t:'Dignity in the golden years', b:'Every horse deserves dignity, respect, safety and care right to the end of its life, including a humane, veterinary-led goodbye when the time comes.', h:'The Emergency Welfare Fund and Compassionate Euthanasia Programme are there when they are needed most.'}
+  ];
+  function showStage(i){
+    const d=J[i], img=document.getElementById('stageImg'), txt=document.getElementById('stageText');
+    img.style.opacity=0; txt.style.opacity=0;
+    setTimeout(()=>{ img.src='images/'+d.img; stageAge.textContent=d.age; stageTitle.textContent=d.t; stageBody.textContent=d.b; stageHelp.textContent=d.h; img.style.opacity=1; txt.style.opacity=1; },250);
+    document.querySelectorAll('.stage').forEach((b,k)=>{ const on=k<=i; b.querySelector('.dot').className='dot w-12 h-12 rounded-full border-4 border-white font-bold grid place-items-center shadow-lg transition '+(on?'bg-forest text-white':'bg-forest-mist text-forest')+(k===i?' scale-125':''); b.lastElementChild.className='text-xs sm:text-sm font-bold '+(k===i?'text-forest':'text-ink/60'); });
+    document.getElementById('railFill').style.width=(10+i*20)+'%';
+  }
+  document.querySelectorAll('.stage').forEach(b=>b.onclick=()=>showStage(+b.dataset.i));
+  showStage(0);
+</script>
 </body>
 </html>

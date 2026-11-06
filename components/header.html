@@ -1,5 +1,6 @@
-<!-- Site header: logo, navigation, donate button, mobile menu -->
-<header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-forest/10">
+<!-- Site header: scroll progress, logo, dropdown navigation, donate button, mobile menu -->
+<div id="progress" class="fixed top-0 left-0 h-[3px] z-[60] bg-gradient-to-r from-plum via-plum-light to-forest-light" style="width:0"></div>
+<header id="siteHeader" class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-forest/10 transition-shadow">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
     <a href="index.html" class="flex items-center gap-3 shrink-0" aria-label="Irish Thoroughbred Trust home">
       <img src="images/itt-icon.png" alt="" class="h-14 w-auto">
@@ -8,16 +9,38 @@
         <span class="block font-serif font-bold text-plum text-sm tracking-[.4em] mt-0.5">TRUST</span>
       </span>
     </a>
-    <nav class="hidden lg:flex items-center gap-8 text-[15px] font-semibold text-ink/80">
-      <a data-nav="index" href="index.html" class="hover:text-forest">Home</a>
-      <a data-nav="about" href="about.html" class="hover:text-forest">About Us</a>
-      <a data-nav="schemes" href="schemes.html" class="hover:text-forest">Welfare Schemes</a>
-      <a data-nav="support" href="support.html" class="hover:text-forest">Support Us</a>
-      <a data-nav="contact" href="contact.html" class="hover:text-forest">Contact</a>
+
+    <nav class="hidden lg:flex items-center gap-1 text-[15px] font-semibold text-ink/80">
+      <a data-nav="index" href="index.html" class="navlink">Home</a>
+      <div class="dd">
+        <button class="navlink" data-group="about faq">About <svg class="w-3.5 h-3.5 inline -mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="ddmenu">
+          <a href="about.html"><b>About Us</b><span>Our story, vision, mission &amp; values</span></a>
+          <a href="faq.html"><b>FAQs</b><span>Answers to common questions</span></a>
+        </div>
+      </div>
+      <div class="dd">
+        <button class="navlink" data-group="schemes apply education">Our Work <svg class="w-3.5 h-3.5 inline -mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="ddmenu ddwide">
+          <a href="schemes.html"><b>Welfare Schemes</b><span>SNS, EWF &amp; CEP explained</span></a>
+          <a href="apply.html"><b>Apply for Help</b><span>Check eligibility in 1 minute</span></a>
+          <a href="education.html"><b>Education &amp; Research</b><span>Whole-life care for the thoroughbred</span></a>
+        </div>
+      </div>
+      <a data-nav="news" href="news.html" class="navlink">News &amp; Events</a>
+      <div class="dd">
+        <button class="navlink" data-group="get-involved donate">Get Involved <svg class="w-3.5 h-3.5 inline -mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="ddmenu">
+          <a href="get-involved.html"><b>Ways to Help</b><span>Membership, volunteering, fundraising</span></a>
+          <a href="donate.html"><b>Donate</b><span>100% goes to the horses</span></a>
+        </div>
+      </div>
+      <a data-nav="contact" href="contact.html" class="navlink">Contact</a>
     </nav>
+
     <div class="flex items-center gap-2">
-      <a href="support.html#donate" class="hidden sm:inline-flex items-center gap-2 bg-forest hover:bg-forest-dark text-white font-semibold px-5 py-2.5 rounded-full transition">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.5.8-1.3 2.3-2.5 4.4-2.5 3.6 0 5.7 3.8 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>
+      <a href="donate.html" class="hidden sm:inline-flex items-center gap-2 bg-forest hover:bg-forest-dark text-white font-semibold px-5 py-2.5 rounded-full transition shine">
+        <svg class="w-4 h-4 heartbeat" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.5.8-1.3 2.3-2.5 4.4-2.5 3.6 0 5.7 3.8 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>
         Donate
       </a>
       <button id="menuBtn" class="lg:hidden p-2 rounded-lg text-forest" aria-label="Open menu">
@@ -25,12 +48,16 @@
       </button>
     </div>
   </div>
-  <div id="mobileMenu" class="hidden lg:hidden border-t border-forest/10 bg-white">
-    <nav class="px-4 py-4 flex flex-col gap-1 font-semibold">
-      <a href="index.html" class="py-2">Home</a><a href="about.html" class="py-2">About Us</a>
-      <a href="schemes.html" class="py-2">Welfare Schemes</a><a href="support.html" class="py-2">Support Us</a>
-      <a href="contact.html" class="py-2">Contact</a>
-      <a href="support.html#donate" class="mt-2 text-center bg-forest text-white py-3 rounded-full">Donate</a>
+
+  <!-- Mobile menu -->
+  <div id="mobileMenu" class="hidden lg:hidden border-t border-forest/10 bg-white max-h-[80vh] overflow-y-auto">
+    <nav class="px-4 py-4 grid grid-cols-2 gap-2 font-semibold text-[15px]">
+      <a href="index.html" class="mlink">Home</a><a href="about.html" class="mlink">About Us</a>
+      <a href="schemes.html" class="mlink">Welfare Schemes</a><a href="apply.html" class="mlink">Apply for Help</a>
+      <a href="education.html" class="mlink">Education</a><a href="news.html" class="mlink">News &amp; Events</a>
+      <a href="get-involved.html" class="mlink">Get Involved</a><a href="faq.html" class="mlink">FAQs</a>
+      <a href="contact.html" class="mlink">Contact</a>
+      <a href="donate.html" class="mlink !bg-forest !text-white text-center">Donate</a>
     </nav>
   </div>
 </header>

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+<!-- HEAD -->
+<title>Donate | Irish Thoroughbred Trust</title>
+<meta name="description" content="Donate to the Irish Thoroughbred Trust. 100% of your donation helps vulnerable Irish thoroughbreds and promotes best practice in their care.">
+<style>
+  input[type=range]{-webkit-appearance:none;appearance:none;height:8px;border-radius:99px;background:linear-gradient(90deg,#1F4E2C var(--p,20%),#E8F0E9 var(--p,20%))}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#fff;border:6px solid #5B2670;box-shadow:0 4px 14px rgba(0,0,0,.2);cursor:pointer}
+  input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:6px solid #5B2670;cursor:pointer}
+</style>
+</head>
+<body>
+<!-- HEADER -->
+
+<main>
+  <!-- ===== HERO + DONATE ===== -->
+  <section id="donate" class="py-16 lg:py-24 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-12 items-start">
+      <div class="reveal-l">
+        <p class="eyebrow text-plum">Donate</p>
+        <h1 class="font-serif font-bold text-forest text-5xl sm:text-6xl leading-[1.05] mt-4">Your kindness gives a horse its second chance.</h1>
+        <p class="mt-6 text-lg text-ink/75 leading-relaxed">Please donate to ITT to help us support the Irish thoroughbred. We work with our valued racing industry and charitable partners to ensure the best possible outcome for every vulnerable horse.</p>
+        <div class="mt-8 grid grid-cols-3 gap-3">
+          <div class="rounded-2xl bg-white p-4 text-center"><p class="font-serif font-bold text-3xl text-forest"><span data-count="100" data-suffix="%">0</span></p><p class="text-xs text-ink/60 mt-1">to the horses</p></div>
+          <div class="rounded-2xl bg-white p-4 text-center"><p class="font-serif font-bold text-3xl text-forest"><span data-count="3">0</span></p><p class="text-xs text-ink/60 mt-1">welfare schemes</p></div>
+          <div class="rounded-2xl bg-white p-4 text-center"><p class="font-serif font-bold text-3xl text-forest"><span data-count="32">0</span></p><p class="text-xs text-ink/60 mt-1">counties covered</p></div>
+        </div>
+        <img src="images/hand-muzzle.jpg" alt="A hand gently stroking a horse's muzzle" class="mt-8 rounded-[2rem] w-full h-64 object-cover">
+      </div>
+
+      <!-- Donation widget (prototype: connect to Stripe / PayPal / WordPress donations block) -->
+      <div class="reveal-r lg:sticky lg:top-28 rounded-[2rem] bg-white shadow-2xl shadow-forest/10 p-8 sm:p-10">
+        <h2 class="font-serif font-bold text-forest text-3xl">Make a donation</h2>
+        <div class="mt-6 grid grid-cols-2 bg-cream rounded-full p-1 text-sm font-semibold" id="freq">
+          <button data-f="once" class="py-2.5 rounded-full bg-forest text-white">One-off</button>
+          <button data-f="monthly" class="py-2.5 rounded-full text-ink/70">Monthly</button>
+        </div>
+        <div class="mt-6 grid grid-cols-3 gap-3">
+          <button data-a="10" class="amt py-4 rounded-2xl border-2 border-forest/15 font-bold text-xl text-forest transition">€10</button>
+          <button data-a="25" class="amt py-4 rounded-2xl border-2 border-forest bg-forest-mist font-bold text-xl text-forest transition">€25</button>
+          <button data-a="50" class="amt py-4 rounded-2xl border-2 border-forest/15 font-bold text-xl text-forest transition">€50</button>
+          <button data-a="100" class="amt py-4 rounded-2xl border-2 border-forest/15 font-bold text-xl text-forest transition">€100</button>
+          <button data-a="250" class="amt py-4 rounded-2xl border-2 border-forest/15 font-bold text-xl text-forest transition">€250</button>
+          <label class="relative"><span class="absolute left-3 top-1/2 -translate-y-1/2 font-bold text-forest">€</span><input id="custom" type="number" min="1" placeholder="Other" class="w-full h-full pl-7 pr-2 rounded-2xl border-2 border-forest/15 font-bold text-forest"></label>
+        </div>
+        <p id="impact" class="mt-5 text-sm text-ink/70 bg-plum-mist rounded-2xl p-4"></p>
+        <label class="mt-5 flex items-center gap-3 text-sm text-ink/70"><input type="checkbox" class="w-5 h-5 accent-forest"> Make this donation in memory of someone</label>
+        <a href="#" id="donateBtn" class="mt-6 block text-center bg-forest hover:bg-forest-dark text-white font-bold text-lg py-4 rounded-full transition shine">Donate €25</a>
+        <p class="mt-4 text-xs text-ink/50 text-center flex items-center justify-center gap-2"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>Secure payment · Card, Apple Pay &amp; Google Pay</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== IMPACT SLIDER ===== -->
+  <section class="bg-white py-20 lg:py-28">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="text-center reveal">
+        <p class="eyebrow text-plum">See your impact</p>
+        <h2 class="font-serif font-bold text-forest text-4xl sm:text-5xl mt-3">Slide to see what your gift can do.</h2>
+      </div>
+      <div class="mt-12 rounded-[2rem] bg-cream p-8 sm:p-12 reveal">
+        <div class="flex items-end justify-between gap-6">
+          <p class="font-serif font-bold text-forest text-6xl sm:text-7xl" id="slVal">€50</p>
+          <a href="#donate" id="slBtn" class="bg-plum hover:bg-plum-dark text-white font-semibold px-6 py-3 rounded-full shrink-0">Give €50</a>
+        </div>
+        <input id="slider" type="range" min="10" max="500" step="5" value="50" class="w-full mt-8">
+        <div class="flex justify-between text-xs text-ink/50 mt-2"><span>€10</span><span>€500</span></div>
+        <div class="mt-10 grid sm:grid-cols-3 gap-4" id="impactCards"></div>
+      </div>
+      <p class="mt-4 text-center text-xs text-ink/45">Illustrative examples for the design. ITT to confirm the impact figures.</p>
+    </div>
+  </section>
+
+  <!-- ===== WHY GIVE ===== -->
+  <section class="py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-12 items-center">
+      <div class="reveal-l">
+        <p class="eyebrow text-plum">Why give to ITT</p>
+        <h2 class="font-serif font-bold text-forest text-4xl sm:text-5xl mt-3 leading-tight">A solid foundation for a horse-centric racing industry.</h2>
+        <p class="mt-6 text-lg text-ink/75 leading-relaxed">Each horse is assessed on a case-by-case basis and an individual allocation of funding is matched to its needs. The safety net on the island of Ireland is part of the solid foundation on which the racing industry continues to build an even more transparent, sustainable and, most importantly, animal-centric industry.</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="get-involved.html#membership" class="border-2 border-plum text-plum hover:bg-plum hover:text-white font-semibold px-6 py-3 rounded-full transition">Become a member instead</a>
+          <a href="get-involved.html#fundraise" class="font-semibold text-forest px-4 py-3">Fundraise for us →</a>
+        </div>
+      </div>
+      <div class="reveal-r grid grid-cols-2 gap-4">
+        <img src="images/grey-walking.jpg" alt="" class="rounded-3xl h-80 w-full object-cover">
+        <img src="images/stable-13.jpg" alt="" class="rounded-3xl h-80 w-full object-cover mt-10">
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<!-- IRELAND -->
+<script>
+  // ---- Donation widget ----
+  const impactText = a => a >= 250 ? `€${a} helps a thoroughbred on its journey to rehabilitation and a new home.` : a >= 100 ? `€${a} helps fund treatment and ongoing welfare care.` : a >= 50 ? `€${a} helps towards a veterinary assessment for a vulnerable thoroughbred.` : a >= 25 ? `€${a} helps towards transport, so a horse in need reaches immediate veterinary care.` : `€${a} helps towards feed and daily care for a horse in need.`;
+  let amount = 25, freq = 'once';
+  const btn = document.getElementById('donateBtn'), imp = document.getElementById('impact');
+  function render(){ btn.textContent = `Donate €${amount}${freq==='monthly'?' monthly':''}`; imp.textContent = impactText(amount); }
+  document.querySelectorAll('.amt').forEach(b => b.onclick = () => {
+    document.querySelectorAll('.amt').forEach(x => { x.classList.remove('border-forest','bg-forest-mist'); x.classList.add('border-forest/15'); });
+    b.classList.remove('border-forest/15'); b.classList.add('border-forest','bg-forest-mist');
+    document.getElementById('custom').value = ''; amount = +b.dataset.a; render(); });
+  document.getElementById('custom').oninput = e => { if (+e.target.value > 0) { amount = +e.target.value; render(); } };
+  document.querySelectorAll('#freq button').forEach(b => b.onclick = () => {
+    document.querySelectorAll('#freq button').forEach(x => x.className = 'py-2.5 rounded-full text-ink/70');
+    b.className = 'py-2.5 rounded-full bg-forest text-white'; freq = b.dataset.f; render(); });
+  btn.onclick = e => { e.preventDefault(); alert('Prototype: this button will connect to the payment provider (Stripe / PayPal) once chosen.'); };
+  render();
+
+  // ---- Impact slider ----
+  const items = [
+    { min:10,  icon:'🥕', t:'Daily care',        d:'Feed and everyday care for a horse in need.' },
+    { min:25,  icon:'🚚', t:'Transport',         d:'Helping move a horse to immediate care.' },
+    { min:50,  icon:'🩺', t:'Vet assessment',    d:'Towards a veterinary check for a vulnerable horse.' },
+    { min:100, icon:'💊', t:'Treatment',         d:'Medical treatment and ongoing welfare care.' },
+    { min:250, icon:'🏡', t:'Rehabilitation',    d:'Supporting the journey to retraining and rehoming.' },
+    { min:500, icon:'🌟', t:'A second chance',   d:'A real step towards a secure future for a horse.' }
+  ];
+  const sl = document.getElementById('slider');
+  function slide(){
+    const v = +sl.value; sl.style.setProperty('--p', ((v-10)/490*100)+'%');
+    slVal.textContent = '€'+v; slBtn.textContent = 'Give €'+v;
+    const on = items.filter(i => v >= i.min).slice(-3);
+    impactCards.innerHTML = on.map(i => `<div class="rounded-2xl bg-white p-5 shadow-sm"><p class="text-3xl">${i.icon}</p><p class="font-serif font-bold text-xl text-forest mt-2">${i.t}</p><p class="text-sm text-ink/65 mt-1">${i.d}</p></div>`).join('');
+  }
+  sl.oninput = slide; slide();
+  slBtn.onclick = () => { amount = +sl.value; document.getElementById('custom').value = amount; document.querySelectorAll('.amt').forEach(x => { x.classList.remove('border-forest','bg-forest-mist'); x.classList.add('border-forest/15'); }); render(); };
+</script>
+</body>
+</html>

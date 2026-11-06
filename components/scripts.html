@@ -1,0 +1,43 @@
+<!-- Back-to-top button -->
+<button id="toTop" aria-label="Back to top" class="fixed bottom-6 right-6 z-40 w-12 h-12 rounded-full bg-plum text-white shadow-xl grid place-items-center opacity-0 pointer-events-none transition">
+  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+<script>
+{ // ---- Shared site interactions (block-scoped so names don't clash) ----
+  // Footer year
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  // Mobile menu toggle
+  document.getElementById('menuBtn').onclick = () => document.getElementById('mobileMenu').classList.toggle('hidden');
+  // Highlight current page in nav (including dropdown parents)
+  const page = location.pathname.split('/').pop().replace('.html','') || 'index';
+  document.querySelectorAll('[data-nav]').forEach(a => { if (a.dataset.nav === page) a.classList.add('active'); });
+  document.querySelectorAll('[data-group]').forEach(b => { if (b.dataset.group.split(' ').includes(page)) b.classList.add('active'); });
+  // Scroll progress bar, header shadow and back-to-top visibility
+  const bar = document.getElementById('progress'), hdr = document.getElementById('siteHeader'), toTop = document.getElementById('toTop');
+  addEventListener('scroll', () => {
+    const h = document.documentElement, p = h.scrollTop / (h.scrollHeight - h.clientHeight);
+    bar.style.width = (p * 100) + '%';
+    hdr.classList.toggle('shadow-lg', h.scrollTop > 20);
+    toTop.classList.toggle('opacity-0', h.scrollTop < 600); toTop.classList.toggle('pointer-events-none', h.scrollTop < 600);
+  }, { passive: true });
+  toTop.onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
+  // Reveal-on-scroll animations
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.reveal,.reveal-l,.reveal-r,.zoom-in,.draw').forEach(el => io.observe(el));
+  // Animated number counters: <span data-count="32" data-suffix="%">
+  const co = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; co.unobserve(e.target);
+    const el = e.target, end = +el.dataset.count, t0 = performance.now(), dur = 1600;
+    const step = t => { const k = Math.min((t - t0) / dur, 1), v = Math.round(end * (1 - Math.pow(1 - k, 3))); el.textContent = v + (el.dataset.suffix || ''); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }), { threshold: .5 });
+  document.querySelectorAll('[data-count]').forEach(el => co.observe(el));
+  // Gentle 3D tilt on cards with .tilt
+  document.querySelectorAll('.tilt').forEach(c => {
+    c.addEventListener('mousemove', e => { const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; c.style.transform = `perspective(900px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg)`; });
+    c.addEventListener('mouseleave', () => c.style.transform = '');
+  });
+  // Accordions: .acc > .acc-head + .acc-body
+  document.querySelectorAll('.acc-head').forEach(h => h.onclick = () => h.parentElement.classList.toggle('open'));
+}
+</script>

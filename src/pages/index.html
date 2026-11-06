@@ -17,7 +17,7 @@
         <h1 class="font-serif font-bold text-forest text-5xl sm:text-6xl lg:text-7xl leading-[1.02] mt-5">Because every Irish thoroughbred matters.</h1>
         <p class="mt-6 text-lg text-ink/75 max-w-xl leading-relaxed">The Irish Thoroughbred Trust is an independent social enterprise celebrating the Irish thoroughbred, promoting best practice and protecting the wellbeing of vulnerable horses, for their whole life.</p>
         <div class="mt-9 flex flex-wrap gap-3">
-          <a href="support.html#donate" class="bg-forest hover:bg-forest-dark text-white font-semibold px-7 py-3.5 rounded-full transition">Make a Donation</a>
+          <a href="donate.html" class="bg-forest hover:bg-forest-dark text-white font-semibold px-7 py-3.5 rounded-full transition">Make a Donation</a>
           <a href="schemes.html" class="border-2 border-plum text-plum hover:bg-plum hover:text-white font-semibold px-7 py-3 rounded-full transition">Our Welfare Schemes</a>
         </div>
         <div class="mt-10 flex items-center gap-4 text-sm text-ink/60">
@@ -25,14 +25,31 @@
           <span>Working with the racing industry and trusted partners<br class="hidden sm:block"> across the whole island of Ireland.</span>
         </div>
       </div>
-      <div class="relative reveal">
+      <div class="relative zoom-in">
         <div class="absolute -top-8 -right-10 w-72 h-72 rounded-full bg-plum-mist"></div>
         <div class="absolute -bottom-10 -left-8 w-56 h-56 rounded-full bg-forest-mist"></div>
         <img src="images/bay-galloping.jpg" alt="A bay thoroughbred cantering through a green field" class="relative rounded-[2rem] w-full aspect-[4/3.3] object-cover shadow-2xl shadow-forest/20">
-        <div class="absolute -bottom-6 left-6 sm:left-10 bg-white rounded-2xl shadow-xl p-4 pr-6 flex items-center gap-4">
+        <div class="floaty absolute -bottom-6 left-6 sm:left-10 bg-white rounded-2xl shadow-xl p-4 pr-6 flex items-center gap-4">
           <img src="images/hand-muzzle.jpg" alt="" class="w-14 h-14 rounded-xl object-cover">
           <div><p class="font-serif font-bold text-3xl text-forest leading-none">100%</p><p class="text-sm text-ink/70 mt-1">of your donation helps<br>vulnerable thoroughbreds</p></div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== COUNTERS + MARQUEE ===== -->
+  <section class="bg-forest text-white relative overflow-hidden">
+    <div class="grain absolute inset-0"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 py-12 grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+      <div><p class="font-serif font-bold text-5xl sm:text-6xl"><span data-count="3">0</span></p><p class="text-white/75 mt-1 text-sm">welfare schemes</p></div>
+      <div><p class="font-serif font-bold text-5xl sm:text-6xl"><span data-count="32">0</span></p><p class="text-white/75 mt-1 text-sm">counties, North &amp; South</p></div>
+      <div><p class="font-serif font-bold text-5xl sm:text-6xl"><span data-count="30">0</span></p><p class="text-white/75 mt-1 text-sm">years of life we care about</p></div>
+      <div><p class="font-serif font-bold text-5xl sm:text-6xl"><span data-count="100" data-suffix="%">0</span></p><p class="text-white/75 mt-1 text-sm">of donations to the horses</p></div>
+    </div>
+    <div class="relative border-t border-white/10 py-4 overflow-hidden">
+      <div class="marquee font-serif italic text-2xl text-white/80 gap-12 whitespace-nowrap">
+        <span>The voice of the Irish thoroughbred</span><span class="text-[#C9E4C5]">✦</span><span>Celebrating, advocating and protecting the Irish thoroughbred</span><span class="text-[#C9E4C5]">✦</span><span>…because every single Irish thoroughbred matters</span><span class="text-[#C9E4C5]">✦</span>
+        <span>The voice of the Irish thoroughbred</span><span class="text-[#C9E4C5]">✦</span><span>Celebrating, advocating and protecting the Irish thoroughbred</span><span class="text-[#C9E4C5]">✦</span><span>…because every single Irish thoroughbred matters</span><span class="text-[#C9E4C5]">✦</span>
       </div>
     </div>
   </section>
@@ -76,7 +93,7 @@
         <a href="schemes.html" class="font-semibold text-forest hover:text-plum shrink-0">View all schemes →</a>
       </div>
       <div class="mt-12 grid md:grid-cols-3 gap-6">
-        <a href="schemes.html#sns" class="reveal group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition">
+        <a href="schemes.html#sns" class="reveal tilt group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition">
           <div class="overflow-hidden"><img src="images/grey-walking.jpg" alt="A grey horse walking towards the camera" class="w-full h-64 object-cover group-hover:scale-105 transition duration-700"></div>
           <div class="p-7">
             <span class="text-xs font-bold text-white bg-forest rounded-full px-3 py-1">SNS</span>
@@ -85,7 +102,7 @@
             <p class="mt-5 font-semibold text-plum">Learn more about the SNS →</p>
           </div>
         </a>
-        <a href="schemes.html#ewf" class="reveal group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition" style="transition-delay:.1s">
+        <a href="schemes.html#ewf" class="reveal tilt group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition" style="transition-delay:.1s">
           <div class="overflow-hidden"><img src="images/stable-13.jpg" alt="A chestnut horse looking out of stable 13" class="w-full h-64 object-cover object-[50%_45%] group-hover:scale-105 transition duration-700"></div>
           <div class="p-7">
             <span class="text-xs font-bold text-white bg-plum rounded-full px-3 py-1">EWF</span>
@@ -94,7 +111,7 @@
             <p class="mt-5 font-semibold text-plum">Learn more about the EWF →</p>
           </div>
         </a>
-        <a href="schemes.html#cep" class="reveal group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition" style="transition-delay:.2s">
+        <a href="schemes.html#cep" class="reveal tilt group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition" style="transition-delay:.2s">
           <div class="overflow-hidden"><img src="images/bw-headcollar.jpg" alt="A horse resting its head against its carer" class="w-full h-64 object-cover object-[50%_35%] group-hover:scale-105 transition duration-700"></div>
           <div class="p-7">
             <span class="text-xs font-bold text-white bg-forest-light rounded-full px-3 py-1">CEP</span>
@@ -104,6 +121,55 @@
           </div>
         </a>
       </div>
+    </div>
+  </section>
+
+  <!-- ===== LIFE JOURNEY (interactive timeline) ===== -->
+  <section class="bg-white py-20 lg:py-28 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-3xl mx-auto reveal">
+        <p class="eyebrow text-plum">A whole-life promise</p>
+        <h2 class="font-serif font-bold text-forest text-4xl sm:text-5xl mt-3 leading-tight">Every stage of the journey matters.</h2>
+        <p class="mt-4 text-lg text-ink/70">A thoroughbred can live 20 to 30 years. Racing is just one chapter. Tap each stage to see how ITT helps.</p>
+      </div>
+      <!-- stage buttons on a "racing rail" -->
+      <div class="relative mt-12 reveal">
+        <div class="absolute left-0 right-0 top-6 h-1 bg-forest-mist rounded-full hidden sm:block"></div>
+        <div id="railFill" class="absolute left-0 top-6 h-1 bg-gradient-to-r from-forest to-plum rounded-full hidden sm:block transition-all duration-700" style="width:10%"></div>
+        <div class="relative grid grid-cols-5 gap-2" id="stages">
+          <button data-i="0" class="stage group flex flex-col items-center gap-3"><span class="dot w-12 h-12 rounded-full border-4 border-white bg-forest text-white font-bold grid place-items-center shadow-lg transition">1</span><span class="text-xs sm:text-sm font-bold text-forest">Foal</span></button>
+          <button data-i="1" class="stage group flex flex-col items-center gap-3"><span class="dot w-12 h-12 rounded-full border-4 border-white bg-forest-mist text-forest font-bold grid place-items-center shadow-lg transition">2</span><span class="text-xs sm:text-sm font-bold text-ink/60">Racing</span></button>
+          <button data-i="2" class="stage group flex flex-col items-center gap-3"><span class="dot w-12 h-12 rounded-full border-4 border-white bg-forest-mist text-forest font-bold grid place-items-center shadow-lg transition">3</span><span class="text-xs sm:text-sm font-bold text-ink/60">Leaving racing</span></button>
+          <button data-i="3" class="stage group flex flex-col items-center gap-3"><span class="dot w-12 h-12 rounded-full border-4 border-white bg-forest-mist text-forest font-bold grid place-items-center shadow-lg transition">4</span><span class="text-xs sm:text-sm font-bold text-ink/60">Second career</span></button>
+          <button data-i="4" class="stage group flex flex-col items-center gap-3"><span class="dot w-12 h-12 rounded-full border-4 border-white bg-forest-mist text-forest font-bold grid place-items-center shadow-lg transition">5</span><span class="text-xs sm:text-sm font-bold text-ink/60">Golden years</span></button>
+        </div>
+      </div>
+      <!-- stage panel -->
+      <div class="mt-12 grid lg:grid-cols-2 gap-10 items-center rounded-[2rem] bg-cream p-6 sm:p-10">
+        <div class="relative h-80 rounded-3xl overflow-hidden">
+          <img id="stageImg" src="images/young-horse.jpg" alt="" class="absolute inset-0 w-full h-full object-cover transition duration-700">
+        </div>
+        <div id="stageText" class="transition duration-500">
+          <p id="stageAge" class="eyebrow text-plum">Birth to 2 years</p>
+          <h3 id="stageTitle" class="font-serif font-bold text-forest text-4xl mt-3">A strong start</h3>
+          <p id="stageBody" class="mt-4 text-lg text-ink/75 leading-relaxed"></p>
+          <p class="mt-6 rounded-2xl bg-white p-5 text-forest"><b>How ITT helps: </b><span id="stageHelp"></span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FIND THE RIGHT HELP (quick picker) ===== -->
+  <section class="py-20 lg:py-24">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center reveal">
+      <p class="eyebrow text-plum">Find the right help</p>
+      <h2 class="font-serif font-bold text-forest text-4xl sm:text-5xl mt-3">What is happening with the horse?</h2>
+      <div class="mt-10 grid sm:grid-cols-3 gap-4 text-left">
+        <a href="schemes.html#sns" class="tilt group rounded-3xl bg-white p-7 hover:bg-forest hover:text-white transition-colors"><p class="text-3xl">🏡</p><p class="font-serif font-bold text-2xl mt-3 text-forest group-hover:text-white">The owner can no longer care for it</p><p class="mt-2 text-sm opacity-70">Safety Net Scheme →</p></a>
+        <a href="schemes.html#ewf" class="tilt group rounded-3xl bg-white p-7 hover:bg-plum hover:text-white transition-colors"><p class="text-3xl">🩺</p><p class="font-serif font-bold text-2xl mt-3 text-forest group-hover:text-white">It needs urgent veterinary care</p><p class="mt-2 text-sm opacity-70">Emergency Welfare Fund →</p></a>
+        <a href="schemes.html#cep" class="tilt group rounded-3xl bg-white p-7 hover:bg-forest-light hover:text-white transition-colors"><p class="text-3xl">🕊️</p><p class="font-serif font-bold text-2xl mt-3 text-forest group-hover:text-white">Its quality of life won't improve</p><p class="mt-2 text-sm opacity-70">Compassionate Euthanasia →</p></a>
+      </div>
+      <a href="apply.html" class="inline-flex items-center gap-2 mt-10 bg-forest hover:bg-forest-dark text-white font-semibold px-7 py-3.5 rounded-full shine">Take the 1-minute eligibility check →</a>
     </div>
   </section>
 
@@ -134,7 +200,7 @@
         <h2 class="font-serif font-bold text-forest text-4xl sm:text-5xl mt-3 leading-tight">Better knowledge, better lives for every horse.</h2>
         <p class="mt-6 text-lg text-ink/75 leading-relaxed">Discover the history and development of the thoroughbred, and how research, education and evidence-based management and training practices can improve their health, welfare and wellbeing throughout their lives.</p>
         <p class="mt-4 text-lg text-ink/75 leading-relaxed">From understanding the breed to promoting best practice in horse care, ITT shares knowledge and encourages better outcomes for every thoroughbred, in collaboration with Dundalk Institute of Technology and our trusted partners.</p>
-        <a href="about.html#approach" class="inline-block mt-8 font-semibold text-forest hover:text-plum">Explore our approach →</a>
+        <a href="education.html" class="inline-block mt-8 font-semibold text-forest hover:text-plum">Explore Education &amp; Research →</a>
       </div>
     </div>
   </section>
@@ -148,8 +214,8 @@
           <h2 class="font-serif font-bold text-4xl sm:text-5xl mt-3 leading-tight">Your kindness gives a horse its second chance.</h2>
           <p class="mt-5 text-white/80 text-lg leading-relaxed">Every contribution helps us work towards better welfare outcomes and protect the future of the Irish thoroughbred. 100% of your donation goes to helping vulnerable thoroughbreds and promoting best practice in their care.</p>
           <div class="mt-8 flex flex-wrap gap-3">
-            <a href="support.html#donate" class="bg-white text-forest hover:bg-cream font-bold px-7 py-3.5 rounded-full transition">Donate Now</a>
-            <a href="support.html#member" class="border border-white/50 hover:bg-white/10 font-semibold px-7 py-3.5 rounded-full transition">Become a Member</a>
+            <a href="donate.html" class="bg-white text-forest hover:bg-cream font-bold px-7 py-3.5 rounded-full transition">Donate Now</a>
+            <a href="get-involved.html#membership" class="border border-white/50 hover:bg-white/10 font-semibold px-7 py-3.5 rounded-full transition">Become a Member</a>
           </div>
         </div>
         <div class="relative h-80 lg:h-auto"><img src="images/chestnut-closeup.jpg" alt="Close-up of a chestnut thoroughbred in a bridle" class="absolute inset-0 w-full h-full object-cover"></div>
@@ -184,7 +250,7 @@
           <p class="eyebrow text-plum">Latest News &amp; Updates</p>
           <h2 class="font-serif font-bold text-forest text-3xl sm:text-4xl mt-3">Stories, articles and announcements.</h2>
           <p class="mt-4 text-ink/75">Updates from the Irish Thoroughbred Trust, keeping you informed of our latest developments and activities. Our first stories are coming soon.</p>
-          <a href="support.html#newsletter" class="inline-block mt-6 font-semibold text-forest hover:text-plum">Get updates by email →</a>
+          <a href="news.html#newsletter" class="inline-block mt-6 font-semibold text-forest hover:text-plum">Get updates by email →</a>
         </div>
       </div>
       <div class="reveal rounded-3xl bg-white p-10 flex flex-col">
@@ -199,5 +265,24 @@
 
 <!-- FOOTER -->
 <!-- IRELAND -->
+<script>
+  // Life-journey timeline: click a stage to swap image + text
+  const J = [
+    {img:'young-horse.jpg', age:'Birth to 2 years', t:'A strong start', b:'Ireland breeds some of the finest thoroughbreds in the world. Good nutrition, handling and care in the early years shape a horse\'s whole life.', h:'Promoting evidence-based best practice in breeding, rearing and early training.'},
+    {img:'racing-hooves.jpg', age:'Around 2 to 6 years', t:'The racing chapter', b:'The thoroughbred is an incredible athlete, cared for by a passionate industry that employs thousands of people across the island of Ireland.', h:'Working positively with racing stakeholders to champion welfare at every stage of a racing career.'},
+    {img:'horse-being-led.jpg', age:'The transition', t:'Stepping out of racing', b:'Owners and trainers make proper arrangements for a horse\'s first step out of training. Sometimes, through no fault of their own, the second step goes wrong.', h:'The Safety Net Scheme supports thoroughbreds that can no longer be cared for and cannot be rehomed through normal channels.'},
+    {img:'child-riding.jpg', age:'A new purpose', t:'A second career', b:'With the right rehabilitation and retraining, thoroughbreds thrive in new roles, from leisure riding to equine-assisted therapy.', h:'Funding rehabilitation, retraining and rehoming with our trusted partners.'},
+    {img:'two-horses-hillside.jpg', age:'Up to 20 to 30 years', t:'Dignity in the golden years', b:'Every horse deserves dignity, respect, safety and care right to the end of its life, including a humane, veterinary-led goodbye when the time comes.', h:'The Emergency Welfare Fund and Compassionate Euthanasia Programme are there when they are needed most.'}
+  ];
+  function showStage(i){
+    const d=J[i], img=document.getElementById('stageImg'), txt=document.getElementById('stageText');
+    img.style.opacity=0; txt.style.opacity=0;
+    setTimeout(()=>{ img.src='images/'+d.img; stageAge.textContent=d.age; stageTitle.textContent=d.t; stageBody.textContent=d.b; stageHelp.textContent=d.h; img.style.opacity=1; txt.style.opacity=1; },250);
+    document.querySelectorAll('.stage').forEach((b,k)=>{ const on=k<=i; b.querySelector('.dot').className='dot w-12 h-12 rounded-full border-4 border-white font-bold grid place-items-center shadow-lg transition '+(on?'bg-forest text-white':'bg-forest-mist text-forest')+(k===i?' scale-125':''); b.lastElementChild.className='text-xs sm:text-sm font-bold '+(k===i?'text-forest':'text-ink/60'); });
+    document.getElementById('railFill').style.width=(10+i*20)+'%';
+  }
+  document.querySelectorAll('.stage').forEach(b=>b.onclick=()=>showStage(+b.dataset.i));
+  showStage(0);
+</script>
 </body>
 </html>

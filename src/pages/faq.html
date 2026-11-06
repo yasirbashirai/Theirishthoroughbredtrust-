@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+<!-- HEAD -->
+<title>FAQs | Irish Thoroughbred Trust</title>
+<meta name="description" content="Frequently asked questions about the Irish Thoroughbred Trust, our welfare schemes, eligibility, donations and how to get involved.">
+</head>
+<body>
+<!-- HEADER -->
+
+<main>
+  <!-- ===== HERO + SEARCH ===== -->
+  <section class="relative bg-forest text-white overflow-hidden">
+    <div class="grain absolute inset-0"></div>
+    <svg class="absolute right-10 -top-10 h-[130%] text-white/[.05]" viewBox="0 0 100 131" fill="currentColor"><use href="#ireland"/></svg>
+    <div class="relative max-w-4xl mx-auto px-4 sm:px-6 py-20 lg:py-28 text-center">
+      <p class="eyebrow text-white/60 reveal">Frequently Asked Questions</p>
+      <h1 class="font-serif font-bold text-5xl sm:text-6xl mt-4 reveal">How can we help?</h1>
+      <div class="mt-10 relative max-w-2xl mx-auto reveal">
+        <svg class="absolute left-5 top-1/2 -translate-y-1/2 w-5 h-5 text-ink/40" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input id="search" type="search" placeholder="Search questions, e.g. eligibility, donate, passport" class="w-full rounded-full pl-14 pr-6 py-4 text-ink text-lg shadow-2xl focus:outline-none focus:ring-4 focus:ring-white/30">
+      </div>
+      <div class="mt-6 flex flex-wrap justify-center gap-2 reveal" id="cats">
+        <button data-c="all" class="cat rounded-full px-4 py-2 text-sm font-semibold bg-white text-forest">All</button>
+        <button data-c="about" class="cat rounded-full px-4 py-2 text-sm font-semibold bg-white/10">About ITT</button>
+        <button data-c="schemes" class="cat rounded-full px-4 py-2 text-sm font-semibold bg-white/10">Schemes &amp; eligibility</button>
+        <button data-c="support" class="cat rounded-full px-4 py-2 text-sm font-semibold bg-white/10">Donating &amp; support</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ LIST ===== -->
+  <section class="py-16 lg:py-24">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <div id="faqs" class="space-y-3"></div>
+      <p id="none" class="hidden text-center text-ink/60 py-10">No questions match your search. <a href="contact.html" class="text-forest font-semibold underline">Ask us directly</a>.</p>
+      <div class="mt-14 rounded-[2rem] bg-white p-8 sm:p-10 flex flex-col sm:flex-row items-center gap-6 justify-between reveal">
+        <div><h2 class="font-serif font-bold text-forest text-3xl">Still have a question?</h2><p class="text-ink/65 mt-1">Our team is happy to help.</p></div>
+        <a href="contact.html" class="bg-forest hover:bg-forest-dark text-white font-semibold px-7 py-3.5 rounded-full shrink-0">Contact us</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<!-- IRELAND -->
+<script>
+  // ---- FAQ data (from ITT content) + search and category filter ----
+  const F = [
+    ['about','What is the Irish Thoroughbred Trust?','The Irish Thoroughbred Trust (ITT) is an independent social enterprise dedicated to celebrating the Irish thoroughbred, promoting best practice and protecting the wellbeing of vulnerable horses throughout their lives.'],
+    ['about','Where does ITT operate?','ITT operates across the entire island of Ireland, covering both Northern Ireland and the Republic of Ireland, working with racing industry and charitable partners in both jurisdictions.'],
+    ['about','Is ITT against horse racing?','No. We are passionate about horse racing. Although we are an independent voice for the thoroughbred, we work collaboratively and positively with racing industry stakeholders to deliver our shared goals.'],
+    ['about','Who does ITT work with?','We work in collaboration with Dundalk Institute of Technology, Festina Lente Enterprises and other trusted partners across the island of Ireland.'],
+    ['schemes','What welfare schemes does ITT offer?','Three schemes: the Safety Net Scheme (SNS) for thoroughbreds that can no longer be cared for, the Emergency Welfare Fund (EWF) for urgent veterinary care, and the Compassionate Euthanasia Programme (CEP) for veterinary-led, humane end-of-life decisions.'],
+    ['schemes','Which horses are eligible?','The horse must be a thoroughbred, identifiable by microchip with a valid passport, and located on the island of Ireland. Each scheme has further criteria. Try our 1-minute eligibility check on the Apply for Help page.'],
+    ['schemes','Is the Safety Net Scheme for horses leaving training?','The SNS is not aimed at horses directly leaving training, as owners and trainers are expected to make proper arrangements for that first step. It is aimed at the second step out of racing, when an Irish thoroughbred can no longer be cared for by its owner.'],
+    ['schemes','Do I keep ownership of my horse under the SNS?','No. Under the Safety Net Scheme, horses are legally signed over to ITT and the owner retains no legal right to the horse.'],
+    ['schemes','How do I apply for assistance?','Complete our detailed application form, including clinical veterinary reports and financial information. Our team reviews each application before a decision is made. Start by emailing welfare@itt.ie.'],
+    ['schemes','Is my application confidential?','Yes. Confidentiality is guaranteed and the horse\'s wellbeing is our only priority. We understand that life can be difficult.'],
+    ['schemes','What if a horse is not eligible?','Where a horse falls outside ITT\'s criteria, other organisations may be able to help, such as the Irish Horse Welfare Trust and My Lovely Horse Rescue. See the full list on our Welfare Schemes page.'],
+    ['schemes','How do I report a welfare concern?','Email welfare@itt.ie with details of your concern and any relevant information. If a horse needs urgent assistance, please contact the appropriate animal welfare or veterinary service directly.'],
+    ['support','Where does my donation go?','100% of your donation is invested in helping vulnerable thoroughbreds and promoting best practice in their management.'],
+    ['support','Can I become a member?','Yes. Membership helps us create a strong voice for the Irish thoroughbred. See the options on our Get Involved page.'],
+    ['support','How else can I help?','You can volunteer, fundraise, attend our events, sign up to our newsletter or partner with us as a business or organisation.']
+  ];
+  const box = document.getElementById('faqs'); let cat = 'all';
+  box.innerHTML = F.map(([c,q,a]) => `<div class="acc faq rounded-2xl bg-white shadow-sm" data-c="${c}"><button class="acc-head w-full text-left flex items-center justify-between gap-4 px-6 py-5"><span class="font-serif font-bold text-xl text-forest">${q}</span><span class="acc-icon w-8 h-8 rounded-full bg-forest-mist text-forest grid place-items-center text-xl shrink-0 transition">+</span></button><div class="acc-body"><div class="overflow-hidden"><p class="px-6 pb-6 text-ink/75 leading-relaxed">${a}</p></div></div></div>`).join('');
+  box.querySelectorAll('.acc-head').forEach(h => h.onclick = () => h.parentElement.classList.toggle('open'));
+  box.firstElementChild.classList.add('open');
+  function filter(){
+    const s = document.getElementById('search').value.toLowerCase(); let n = 0;
+    box.querySelectorAll('.faq').forEach(f => { const ok = (cat === 'all' || f.dataset.c === cat) && f.textContent.toLowerCase().includes(s); f.style.display = ok ? '' : 'none'; if (ok) n++; });
+    document.getElementById('none').classList.toggle('hidden', n > 0);
+  }
+  document.getElementById('search').oninput = filter;
+  document.querySelectorAll('.cat').forEach(b => b.onclick = () => {
+    document.querySelectorAll('.cat').forEach(x => x.className = 'cat rounded-full px-4 py-2 text-sm font-semibold bg-white/10');
+    b.className = 'cat rounded-full px-4 py-2 text-sm font-semibold bg-white text-forest'; cat = b.dataset.c; filter(); });
+</script>
+</body>
+</html>

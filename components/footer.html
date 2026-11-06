@@ -10,9 +10,11 @@
       <ul class="space-y-2.5">
         <li><a href="about.html" class="hover:text-white">About Us</a></li>
         <li><a href="schemes.html" class="hover:text-white">Welfare Schemes</a></li>
-        <li><a href="schemes.html#apply" class="hover:text-white">Apply for Assistance</a></li>
-        <li><a href="support.html" class="hover:text-white">Support Us</a></li>
-        <li><a href="about.html#organisations" class="hover:text-white">Relevant Organisations</a></li>
+        <li><a href="apply.html" class="hover:text-white">Apply for Help</a></li>
+        <li><a href="education.html" class="hover:text-white">Education &amp; Research</a></li>
+        <li><a href="news.html" class="hover:text-white">News &amp; Events</a></li>
+        <li><a href="get-involved.html" class="hover:text-white">Get Involved</a></li>
+        <li><a href="faq.html" class="hover:text-white">FAQs</a></li>
       </ul>
     </div>
     <div>
@@ -40,10 +42,3 @@
     </div>
   </div>
 </footer>
-<script>
-  // Footer year, mobile menu toggle, scroll reveal animation
-  document.getElementById('yr').textContent = new Date().getFullYear();
-  document.getElementById('menuBtn').onclick = () => document.getElementById('mobileMenu').classList.toggle('hidden');
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-</script>
