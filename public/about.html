@@ -38,9 +38,10 @@
   .ddmenu span{display:block;font-weight:500;font-size:.8rem;color:#24262B99;margin-top:2px}
   .mlink{display:block;padding:.8rem 1rem;border-radius:.9rem;background:#FAF7F0}
   /* motion */
-  .reveal-l{opacity:0;transform:translateX(-30px);transition:all .9s cubic-bezier(.2,.7,.2,1)}
-  .reveal-r{opacity:0;transform:translateX(30px);transition:all .9s cubic-bezier(.2,.7,.2,1)}
+  .reveal-l{opacity:0;transform:translateX(-16px);transition:all .9s cubic-bezier(.2,.7,.2,1)}
+  .reveal-r{opacity:0;transform:translateX(16px);transition:all .9s cubic-bezier(.2,.7,.2,1)}
   .reveal-l.in,.reveal-r.in{opacity:1;transform:none}
+  @media (max-width:1023px){.reveal-l,.reveal-r{transform:translateY(18px)}}
   .zoom-in{opacity:0;transform:scale(.94);transition:all 1s cubic-bezier(.2,.7,.2,1)}.zoom-in.in{opacity:1;transform:none}
   @keyframes marquee{to{transform:translateX(-50%)}}
   .marquee{display:flex;width:max-content;animation:marquee 38s linear infinite}
@@ -88,11 +89,12 @@
         </div>
       </div>
       <div class="dd">
-        <button class="navlink" data-group="schemes apply education">Our Work <svg class="w-3.5 h-3.5 inline -mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+        <button class="navlink" data-group="schemes apply education welfare">Our Work <svg class="w-3.5 h-3.5 inline -mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
         <div class="ddmenu ddwide">
           <a href="schemes.html"><b>Welfare Schemes</b><span>SNS, EWF &amp; CEP explained</span></a>
           <a href="apply.html"><b>Apply for Help</b><span>Check eligibility in 1 minute</span></a>
-          <a href="education.html"><b>Education &amp; Research</b><span>Whole-life care for the thoroughbred</span></a>
+          <a href="education.html"><b>Education &amp; Research</b><span>History and origins of the breed</span></a>
+          <a href="welfare.html"><b>Horse Welfare &amp; Research</b><span>Social licence, welfare science &amp; resources</span></a>
         </div>
       </div>
       <a data-nav="news" href="news.html" class="navlink">News &amp; Events</a>
@@ -122,7 +124,8 @@
     <nav class="px-4 py-4 grid grid-cols-2 gap-2 font-semibold text-[15px]">
       <a href="index.html" class="mlink">Home</a><a href="about.html" class="mlink">About Us</a>
       <a href="schemes.html" class="mlink">Welfare Schemes</a><a href="apply.html" class="mlink">Apply for Help</a>
-      <a href="education.html" class="mlink">Education</a><a href="news.html" class="mlink">News &amp; Events</a>
+      <a href="education.html" class="mlink">Education</a><a href="welfare.html" class="mlink">Horse Welfare</a>
+      <a href="news.html" class="mlink">News &amp; Events</a>
       <a href="get-involved.html" class="mlink">Get Involved</a><a href="faq.html" class="mlink">FAQs</a>
       <a href="contact.html" class="mlink">Contact</a>
       <a href="donate.html" class="mlink !bg-forest !text-white text-center">Donate</a>
@@ -134,7 +137,7 @@
 <main>
   <!-- ===== PAGE HERO ===== -->
   <section class="relative bg-forest-dark text-white overflow-hidden">
-    <img src="images/chestnut-closeup.jpg" alt="" class="absolute inset-0 w-full h-full object-cover opacity-40">
+    <img src="images/about-portrait.jpg" alt="" class="absolute inset-0 w-full h-full object-cover opacity-40 object-[50%_30%]">
     <div class="absolute inset-0 bg-gradient-to-r from-forest-dark via-forest-dark/80 to-transparent"></div>
     <div class="relative max-w-7xl mx-auto px-4 sm:px-6 py-24 lg:py-32">
       <p class="eyebrow text-white/70">About Us</p>
@@ -148,16 +151,19 @@
       <div class="lg:col-span-5 reveal">
         <p class="eyebrow text-plum">Who we are</p>
         <h2 class="font-serif font-bold text-forest text-4xl sm:text-5xl mt-3 leading-tight">A community that loves the thoroughbred.</h2>
-        <img src="images/child-riding.jpg" alt="A smiling young rider on a horse" class="mt-8 rounded-3xl w-full h-72 object-cover">
+        <img src="images/woman-horse.jpg" alt="A woman embracing her horse" class="mt-8 rounded-3xl w-full h-72 object-cover">
       </div>
       <div class="lg:col-span-7 space-y-5 text-lg text-ink/75 leading-relaxed reveal">
-        <p>Welcome to the <strong class="text-forest">Irish Thoroughbred Trust (ITT)</strong>. We are an independent social enterprise solely focused on celebrating the Irish thoroughbred, optimising lifetime health and wellbeing, and ensuring the protection of this magnificent breed of horse.</p>
-        <p>We are a community of people, in collaboration with Dundalk Institute of Technology and our other trusted partners on the island of Ireland, who are keen supporters of the Irish thoroughbred industry and passionate about its sustainability as a sport and industry for many more generations to enjoy.</p>
-        <p>The thoroughbred is an incredible athlete, produced by a caring, vibrant and passionate industry that employs thousands of people on the island of Ireland. We are a nation that loves all breeds of horses, but the thoroughbred has a special place in our hearts. Our skill as breeders, trainers and carers, coupled with our limestone soil, has made Ireland the premier country in the world for breeding, rearing and producing top-class racehorses.</p>
-        <p>Racing is only as strong as its weakest link, and this is why ITT is committed to celebrating the thoroughbred and financially supporting any vulnerable thoroughbred through its transition to longer-term wellbeing.</p>
+        <p>Welcome to the <strong class="text-forest">Irish Thoroughbred Trust (ITT)</strong> &ndash; we are an independent social enterprise, which is solely focused on celebrating the Irish thoroughbred, optimising lifetime health, wellbeing and ensuring protection of this magnificent breed of horse.</p>
+        <p>We are a community of people, in collaboration with Dundalk Institute of Technology and our other trusted partners on the island of Ireland, who are keen supporters of the Irish thoroughbred industry and are passionate about its sustainability as a sport and industry for many more generations to enjoy.</p>
+        <p>We aim to support and protect former racehorses that are at risk due to health problems, lack of commercial value or adverse changes in their owner&rsquo;s circumstances. This incredible species has been developed over the centuries to become the phenomenal athlete we all know and love today. We are dedicated to funding and facilitating optimal, positive whole-life scenarios for the Irish thoroughbred.</p>
+        <p>The thoroughbred is an incredible athlete and is produced by a caring, vibrant and passionate industry which employs thousands of people on the island of Ireland. The emotional connection to the thoroughbred provides immense enjoyment to so many more people in Ireland. We are a nation who love all breeds of horses, but the thoroughbred has a special place in our hearts. We are very skilled as breeders, trainers and carers of the thoroughbred, and coupled with our limestone soil, have ensured that Ireland is the premier country in the world for breeding, rearing and producing top-class racehorses.</p>
         <div class="rounded-3xl bg-forest-mist p-7 !mt-8">
-          <p class="text-forest font-semibold">If a thoroughbred, through no fault of its owner or keeper, falls on hard times, ITT will review the situation and provide a safety net. With our partners, we make sure the most vulnerable thoroughbreds are rehabilitated, retrained and rehomed, with a secure future.</p>
+          <p class="text-forest font-semibold">However, horse racing is facing existential challenges and many of the issues centre around welfare and trust. The industry is only as strong as its weakest link, and this is why ITT is committed to celebrating the thoroughbred and financially supporting any vulnerable thoroughbreds through their transition to longer-term wellbeing outcomes.</p>
         </div>
+        <p>If a thoroughbred, which in many cases through no fault of their owner or keeper, falls on hard times, then ITT will review the situation and provide a &lsquo;safety net&rsquo; for the vulnerable horse. These horses are in danger or at risk of neglect and cannot be rehomed through the normal channels. The valuable work we do, along with our partners, ensures that the most vulnerable thoroughbred is rehabilitated, retrained and rehomed, ensuring their welfare and a secure future.</p>
+        <p>In conjunction with caring for any vulnerable thoroughbreds, we celebrate and promote best practice in the management of thoroughbreds, ensuring optimal wellbeing outcomes at every stage of their life cycle. We are committed to encouraging research and promoting awareness of evidence-based management practices, which will help ensure better whole-life scenarios for these horses.</p>
+        <p>We aim to foster attitudinal and behavioural changes across the racing industry about the necessity to be mindful of the racing and post-racing career of the horse.</p>
       </div>
     </div>
   </section>
@@ -206,12 +212,74 @@
   <!-- ===== APPROACH ===== -->
   <section id="approach" class="py-20 lg:py-28">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-14 items-center">
-      <img src="images/bay-galloping.jpg" alt="A bay thoroughbred cantering" class="reveal rounded-[2rem] w-full h-[26rem] object-cover">
+      <img src="images/hero-gallop.jpg" alt="A thoroughbred galloping through a green field" class="reveal rounded-[2rem] w-full h-[26rem] object-cover">
       <div class="reveal">
         <p class="eyebrow text-plum">Our Approach</p>
-        <h2 class="font-serif font-bold text-forest text-4xl sm:text-5xl mt-3 leading-tight">Thoroughbred welfare and the racing industry.</h2>
-        <p class="mt-6 text-lg text-ink/75 leading-relaxed">We celebrate and promote best practice in the management of thoroughbreds, ensuring optimal wellbeing at every stage of their life cycle. We encourage research and awareness of evidence-based training and management practices that lead to better whole-life outcomes.</p>
-        <p class="mt-4 text-lg text-ink/75 leading-relaxed">We aim to foster positive change across the racing industry, being mindful of both the racing and the post-racing career of every horse.</p>
+        <h2 class="font-serif font-bold text-forest text-4xl sm:text-5xl mt-3 leading-tight">Our approach to thoroughbred welfare and the racing industry.</h2>
+        <p class="mt-6 text-lg text-ink/75 leading-relaxed">We are committed to celebrating the thoroughbred, supporting vulnerable horses and promoting best practice in their management. We aim to encourage research, evidence-based practices, and greater awareness of the horse&rsquo;s needs throughout its racing and post-racing career, helping to secure positive whole-life welfare outcomes.</p>
+        <p class="mt-4 text-lg text-ink/75 leading-relaxed">Although we are an independent voice of the thoroughbred, we work collaboratively and positively with racing industry stakeholders to help deliver our shared goals.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTRIBUTORS ===== -->
+  <section class="bg-forest-dark text-white py-20 lg:py-28 relative overflow-hidden">
+    <svg class="absolute -right-16 top-0 h-full text-white/[.04]" viewBox="0 0 100 131" fill="currentColor"><use href="#ireland"/></svg>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl reveal">
+        <p class="eyebrow text-white/60">ITT Contributors and Their Work</p>
+        <h2 class="font-serif font-bold text-4xl sm:text-5xl mt-3 leading-tight">The people behind the Trust.</h2>
+        <p class="mt-4 text-white/75 text-lg">Our team brings together welfare science, research and a lifelong connection to the thoroughbred.</p>
+      </div>
+      <div class="mt-12 grid md:grid-cols-2 gap-6">
+        <div class="reveal rounded-3xl bg-white/10 border border-white/10 p-7">
+          <h3 class="font-serif font-bold text-2xl">Sharon Monahon</h3>
+          <p class="text-white/60 text-sm mt-1">Publications and Contributions</p>
+          <ul class="mt-4 space-y-1.5 text-[15px] text-white/80">
+            <li>Helping a Client Become Debt-Free Through Ireland&rsquo;s Personal Insolvency Process &mdash; Irish Independent</li>
+            <li>RT&Eacute; Radio 1 &mdash; Interview on Personal Insolvency and Debt</li>
+            <li>Irish Bankruptcy: The One-Year High Court Process for Borrowers &mdash; Newstalk</li>
+            <li>Irish Pony Club Festival: A Successful National Event &mdash; The Irish Field</li>
+            <li>Irish Pony Club Championships: 480 Competitors Compete for National Honours &mdash; The Irish Field</li>
+            <li>Irish Pony Club Championships: Celebrating a Successful Event &mdash; The Irish Field</li>
+            <li>Irish Pony Club: McMahon Bursary Prize for Young Equestrians &mdash; The Irish Field</li>
+            <li class="pt-2 text-white/60">Professional Profile: LinkedIn &middot; Women in Racing Ireland: Committee</li>
+          </ul>
+        </div>
+        <div class="reveal rounded-3xl bg-white/10 border border-white/10 p-7" style="transition-delay:.1s">
+          <h3 class="font-serif font-bold text-2xl">Orlagh O&rsquo;Reilly</h3>
+          <p class="text-white/60 text-sm mt-1">Publications and Contributions</p>
+          <ul class="mt-4 space-y-1.5 text-[15px] text-white/80">
+            <li>Blood Leukocyte Telomere Length Dynamics in the First Year of Life in Thoroughbred Horses (2026)</li>
+            <li>Prospective Categorisation of Maternal Care Style in Thoroughbred Broodmares (2026)</li>
+            <li class="pt-2 text-white/60">Professional Profiles: ORCID &middot; ResearchGate &middot; LinkedIn</li>
+            <li class="text-white/60">Women in Racing Ireland: Committee</li>
+          </ul>
+        </div>
+        <div class="reveal rounded-3xl bg-white/10 border border-white/10 p-7" style="transition-delay:.2s">
+          <h3 class="font-serif font-bold text-2xl">Debby Ewing</h3>
+          <p class="text-white/60 text-sm mt-1">Publications and Contributions</p>
+          <ul class="mt-4 space-y-1.5 text-[15px] text-white/80">
+            <li>Horse Welfare &mdash; The Time to Act Is Now</li>
+            <li>Up for Discussion &mdash; End of Life</li>
+            <li>Why We Need a Thoroughbred Aftercare Centre</li>
+            <li>The Racing Life of Debby Ewing</li>
+            <li class="pt-2 text-white/60">Professional Profile: LinkedIn</li>
+          </ul>
+        </div>
+        <div class="reveal rounded-3xl bg-white/10 border border-white/10 p-7" style="transition-delay:.3s">
+          <h3 class="font-serif font-bold text-2xl">Rachel Annan</h3>
+          <p class="text-white/60 text-sm mt-1">Publications and Contributions</p>
+          <ul class="mt-4 space-y-1.5 text-[15px] text-white/80">
+            <li>A Framework to Evaluate the Effectiveness of Animal Welfare Charities: Scoping Review and Initial Development</li>
+            <li>Welfare Assessment of Racehorses Provides a Baseline for Continued Monitoring</li>
+            <li>Racehorse Welfare Across a Training Season</li>
+            <li>Stakeholder Perceptions of the Challenges to Racehorse Welfare</li>
+            <li>Living the &lsquo;Best Life&rsquo; or &lsquo;One Size Fits All&rsquo; &mdash; Stakeholder Perceptions of Racehorse Welfare</li>
+            <li class="pt-2 text-white/60">Professional Profiles: ORCID &middot; ResearchGate &middot; LinkedIn</li>
+            <li class="text-white/60">Women in Racing Ireland: Mentoring Programme</li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
@@ -301,6 +369,7 @@
         <li><a href="schemes.html" class="hover:text-white">Welfare Schemes</a></li>
         <li><a href="apply.html" class="hover:text-white">Apply for Help</a></li>
         <li><a href="education.html" class="hover:text-white">Education &amp; Research</a></li>
+        <li><a href="welfare.html" class="hover:text-white">Horse Welfare &amp; Research</a></li>
         <li><a href="news.html" class="hover:text-white">News &amp; Events</a></li>
         <li><a href="get-involved.html" class="hover:text-white">Get Involved</a></li>
         <li><a href="faq.html" class="hover:text-white">FAQs</a></li>
@@ -327,7 +396,7 @@
   <div class="border-t border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row gap-3 justify-between text-sm text-white/50">
       <p>© <span id="yr"></span> Irish Thoroughbred Trust (ITT). Protect · Support · Celebrate.</p>
-      <p>Charity / company no: <span class="text-white/70">[to be added]</span></p>
+      <p>ITT is a company limited by guarantee (CLG). Company no: <span class="text-white/70">[to be added]</span></p>
     </div>
   </div>
 </footer>

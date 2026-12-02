@@ -38,9 +38,10 @@
   .ddmenu span{display:block;font-weight:500;font-size:.8rem;color:#24262B99;margin-top:2px}
   .mlink{display:block;padding:.8rem 1rem;border-radius:.9rem;background:#FAF7F0}
   /* motion */
-  .reveal-l{opacity:0;transform:translateX(-30px);transition:all .9s cubic-bezier(.2,.7,.2,1)}
-  .reveal-r{opacity:0;transform:translateX(30px);transition:all .9s cubic-bezier(.2,.7,.2,1)}
+  .reveal-l{opacity:0;transform:translateX(-16px);transition:all .9s cubic-bezier(.2,.7,.2,1)}
+  .reveal-r{opacity:0;transform:translateX(16px);transition:all .9s cubic-bezier(.2,.7,.2,1)}
   .reveal-l.in,.reveal-r.in{opacity:1;transform:none}
+  @media (max-width:1023px){.reveal-l,.reveal-r{transform:translateY(18px)}}
   .zoom-in{opacity:0;transform:scale(.94);transition:all 1s cubic-bezier(.2,.7,.2,1)}.zoom-in.in{opacity:1;transform:none}
   @keyframes marquee{to{transform:translateX(-50%)}}
   .marquee{display:flex;width:max-content;animation:marquee 38s linear infinite}
@@ -88,11 +89,12 @@
         </div>
       </div>
       <div class="dd">
-        <button class="navlink" data-group="schemes apply education">Our Work <svg class="w-3.5 h-3.5 inline -mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+        <button class="navlink" data-group="schemes apply education welfare">Our Work <svg class="w-3.5 h-3.5 inline -mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
         <div class="ddmenu ddwide">
           <a href="schemes.html"><b>Welfare Schemes</b><span>SNS, EWF &amp; CEP explained</span></a>
           <a href="apply.html"><b>Apply for Help</b><span>Check eligibility in 1 minute</span></a>
-          <a href="education.html"><b>Education &amp; Research</b><span>Whole-life care for the thoroughbred</span></a>
+          <a href="education.html"><b>Education &amp; Research</b><span>History and origins of the breed</span></a>
+          <a href="welfare.html"><b>Horse Welfare &amp; Research</b><span>Social licence, welfare science &amp; resources</span></a>
         </div>
       </div>
       <a data-nav="news" href="news.html" class="navlink">News &amp; Events</a>
@@ -122,7 +124,8 @@
     <nav class="px-4 py-4 grid grid-cols-2 gap-2 font-semibold text-[15px]">
       <a href="index.html" class="mlink">Home</a><a href="about.html" class="mlink">About Us</a>
       <a href="schemes.html" class="mlink">Welfare Schemes</a><a href="apply.html" class="mlink">Apply for Help</a>
-      <a href="education.html" class="mlink">Education</a><a href="news.html" class="mlink">News &amp; Events</a>
+      <a href="education.html" class="mlink">Education</a><a href="welfare.html" class="mlink">Horse Welfare</a>
+      <a href="news.html" class="mlink">News &amp; Events</a>
       <a href="get-involved.html" class="mlink">Get Involved</a><a href="faq.html" class="mlink">FAQs</a>
       <a href="contact.html" class="mlink">Contact</a>
       <a href="donate.html" class="mlink !bg-forest !text-white text-center">Donate</a>
@@ -142,7 +145,7 @@
       </div>
       <!-- featured -->
       <a href="#" class="reveal group mt-12 grid lg:grid-cols-2 rounded-[2rem] overflow-hidden bg-white shadow-sm hover:shadow-2xl transition">
-        <div class="overflow-hidden h-72 lg:h-auto"><img src="images/two-horses-hillside.jpg" alt="Two horses grazing on an Irish hillside" class="w-full h-full object-cover group-hover:scale-105 transition duration-700"></div>
+        <div class="overflow-hidden h-72 lg:h-auto"><img src="images/horses-grazing.jpg" alt="Two horses grazing on an Irish hillside" class="w-full h-full object-cover group-hover:scale-105 transition duration-700"></div>
         <div class="p-8 sm:p-12 flex flex-col justify-center">
           <div class="flex items-center gap-3 text-sm"><span class="rounded-full bg-forest text-white font-bold px-3 py-1 text-xs">NEWS</span><span class="rounded-full bg-cream text-ink/60 font-semibold px-3 py-1 text-xs">Sample post</span></div>
           <h2 class="font-serif font-bold text-forest text-3xl sm:text-4xl mt-5 leading-tight group-hover:text-plum transition">Welcome to the Irish Thoroughbred Trust</h2>
@@ -164,27 +167,27 @@
       </div>
       <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="posts">
         <a href="schemes.html#sns" data-c="article" class="post tilt group rounded-3xl bg-white overflow-hidden shadow-sm hover:shadow-xl transition">
-          <img src="images/grey-walking.jpg" alt="" class="w-full h-52 object-cover">
+          <img src="images/horse-fence.jpg" alt="" class="w-full h-52 object-cover">
           <div class="p-6"><span class="text-xs font-bold text-plum">ARTICLE</span><h3 class="font-serif font-bold text-2xl text-forest mt-2 group-hover:text-plum">How the Safety Net Scheme works</h3><p class="mt-2 text-ink/65 text-[15px]">Supporting the second step out of racing, when an owner can no longer care for their horse.</p></div>
         </a>
         <a href="#" data-c="event" class="post tilt group rounded-3xl bg-white overflow-hidden shadow-sm hover:shadow-xl transition">
-          <div class="relative"><img src="images/racing-hooves.jpg" alt="" class="w-full h-52 object-cover"><div class="absolute top-4 left-4 bg-white rounded-2xl px-3 py-2 text-center shadow"><p class="text-xs font-bold text-plum">DATE</p><p class="font-serif font-bold text-xl text-forest leading-none">TBC</p></div></div>
+          <div class="relative"><img src="images/racing-action.jpg" alt="" class="w-full h-52 object-cover"><div class="absolute top-4 left-4 bg-white rounded-2xl px-3 py-2 text-center shadow"><p class="text-xs font-bold text-plum">DATE</p><p class="font-serif font-bold text-xl text-forest leading-none">TBC</p></div></div>
           <div class="p-6"><span class="text-xs font-bold text-forest">EVENT · SAMPLE</span><h3 class="font-serif font-bold text-2xl text-forest mt-2 group-hover:text-plum">ITT fundraising race day</h3><p class="mt-2 text-ink/65 text-[15px]">Bringing people together to support the thoroughbred. Details to be announced.</p></div>
         </a>
         <a href="about.html#organisations" data-c="news" class="post tilt group rounded-3xl bg-white overflow-hidden shadow-sm hover:shadow-xl transition">
-          <img src="images/child-riding.jpg" alt="" class="w-full h-52 object-cover">
+          <img src="images/girl-riding.jpg" alt="" class="w-full h-52 object-cover">
           <div class="p-6"><span class="text-xs font-bold text-forest-light">NEWS · SAMPLE</span><h3 class="font-serif font-bold text-2xl text-forest mt-2 group-hover:text-plum">Working with Festina Lente</h3><p class="mt-2 text-ink/65 text-[15px]">Equine-assisted services giving thoroughbreds a meaningful second career.</p></div>
         </a>
         <a href="education.html" data-c="article" class="post tilt group rounded-3xl bg-white overflow-hidden shadow-sm hover:shadow-xl transition">
-          <img src="images/chestnut-dark.jpg" alt="" class="w-full h-52 object-cover">
+          <img src="images/horse-dark.jpg" alt="" class="w-full h-52 object-cover">
           <div class="p-6"><span class="text-xs font-bold text-plum">ARTICLE</span><h3 class="font-serif font-bold text-2xl text-forest mt-2 group-hover:text-plum">Why whole-life welfare matters</h3><p class="mt-2 text-ink/65 text-[15px]">With a life expectancy of 20 to 30 years, most of a thoroughbred's life happens after racing.</p></div>
         </a>
         <a href="#" data-c="event" class="post tilt group rounded-3xl bg-white overflow-hidden shadow-sm hover:shadow-xl transition">
-          <div class="relative"><img src="images/stable-13.jpg" alt="" class="w-full h-52 object-cover object-[50%_45%]"><div class="absolute top-4 left-4 bg-white rounded-2xl px-3 py-2 text-center shadow"><p class="text-xs font-bold text-plum">DATE</p><p class="font-serif font-bold text-xl text-forest leading-none">TBC</p></div></div>
+          <div class="relative"><img src="images/horse-halter.jpg" alt="" class="w-full h-52 object-cover object-[50%_45%]"><div class="absolute top-4 left-4 bg-white rounded-2xl px-3 py-2 text-center shadow"><p class="text-xs font-bold text-plum">DATE</p><p class="font-serif font-bold text-xl text-forest leading-none">TBC</p></div></div>
           <div class="p-6"><span class="text-xs font-bold text-forest">EVENT · SAMPLE</span><h3 class="font-serif font-bold text-2xl text-forest mt-2 group-hover:text-plum">Open day &amp; welfare talk</h3><p class="mt-2 text-ink/65 text-[15px]">Meet the team and learn about best practice in thoroughbred care.</p></div>
         </a>
         <a href="donate.html" data-c="news" class="post tilt group rounded-3xl bg-white overflow-hidden shadow-sm hover:shadow-xl transition">
-          <img src="images/hand-muzzle.jpg" alt="" class="w-full h-52 object-cover">
+          <img src="images/muzzle-touch.jpg" alt="" class="w-full h-52 object-cover">
           <div class="p-6"><span class="text-xs font-bold text-forest-light">NEWS</span><h3 class="font-serif font-bold text-2xl text-forest mt-2 group-hover:text-plum">100% of your donation helps the horses</h3><p class="mt-2 text-ink/65 text-[15px]">How your support is invested in vulnerable thoroughbreds and best practice.</p></div>
         </a>
       </div>
@@ -206,7 +209,7 @@
           </form>
           <p class="mt-3 text-xs text-white/50">No spam. Unsubscribe any time.</p>
         </div>
-        <div class="relative h-64 lg:h-auto"><img src="images/young-horse.jpg" alt="A young horse trotting" class="absolute inset-0 w-full h-full object-cover"></div>
+        <div class="relative h-64 lg:h-auto"><img src="images/foal-paddock.jpg" alt="A young horse trotting" class="absolute inset-0 w-full h-full object-cover"></div>
       </div>
     </div>
   </section>
@@ -226,6 +229,7 @@
         <li><a href="schemes.html" class="hover:text-white">Welfare Schemes</a></li>
         <li><a href="apply.html" class="hover:text-white">Apply for Help</a></li>
         <li><a href="education.html" class="hover:text-white">Education &amp; Research</a></li>
+        <li><a href="welfare.html" class="hover:text-white">Horse Welfare &amp; Research</a></li>
         <li><a href="news.html" class="hover:text-white">News &amp; Events</a></li>
         <li><a href="get-involved.html" class="hover:text-white">Get Involved</a></li>
         <li><a href="faq.html" class="hover:text-white">FAQs</a></li>
@@ -252,7 +256,7 @@
   <div class="border-t border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row gap-3 justify-between text-sm text-white/50">
       <p>© <span id="yr"></span> Irish Thoroughbred Trust (ITT). Protect · Support · Celebrate.</p>
-      <p>Charity / company no: <span class="text-white/70">[to be added]</span></p>
+      <p>ITT is a company limited by guarantee (CLG). Company no: <span class="text-white/70">[to be added]</span></p>
     </div>
   </div>
 </footer>

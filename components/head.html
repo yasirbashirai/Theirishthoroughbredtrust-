@@ -35,9 +35,10 @@
   .ddmenu span{display:block;font-weight:500;font-size:.8rem;color:#24262B99;margin-top:2px}
   .mlink{display:block;padding:.8rem 1rem;border-radius:.9rem;background:#FAF7F0}
   /* motion */
-  .reveal-l{opacity:0;transform:translateX(-30px);transition:all .9s cubic-bezier(.2,.7,.2,1)}
-  .reveal-r{opacity:0;transform:translateX(30px);transition:all .9s cubic-bezier(.2,.7,.2,1)}
+  .reveal-l{opacity:0;transform:translateX(-16px);transition:all .9s cubic-bezier(.2,.7,.2,1)}
+  .reveal-r{opacity:0;transform:translateX(16px);transition:all .9s cubic-bezier(.2,.7,.2,1)}
   .reveal-l.in,.reveal-r.in{opacity:1;transform:none}
+  @media (max-width:1023px){.reveal-l,.reveal-r{transform:translateY(18px)}}
   .zoom-in{opacity:0;transform:scale(.94);transition:all 1s cubic-bezier(.2,.7,.2,1)}.zoom-in.in{opacity:1;transform:none}
   @keyframes marquee{to{transform:translateX(-50%)}}
   .marquee{display:flex;width:max-content;animation:marquee 38s linear infinite}

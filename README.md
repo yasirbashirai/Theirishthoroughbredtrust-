@@ -9,12 +9,20 @@ an Irish racehorse welfare charity. Client: Sharon Ireland, with Orlagh (site ad
 
 Note: the client's reference horse comes from the Breeders' Cup logo. All horses here are drawn from scratch.
 
-## Website prototype (built 2026-11-07)
-Static HTML + Tailwind design prototype of the new site, built from the client's WordPress draft content.
-- Pages: `public/index.html`, `about.html`, `schemes.html`, `support.html`, `contact.html`
+## Website prototype (built 2026-11-07, updated to Draft 15 review 2026-12-02)
+Static HTML + Tailwind design prototype of the new site, built from the client's WordPress draft content and the client's Draft 15 marked-up review (10 Nov 2026).
+- Pages: `index.html`, `about.html`, `schemes.html`, `apply.html`, `education.html`, `welfare.html`, `news.html`, `get-involved.html`, `donate.html`, `faq.html`, `contact.html`
 - Edit pages in `src/pages/`, shared header/footer in `components/`, then run `python3 src/build.py`
-- Photos in `public/images/` were cut from the client's WordPress screenshots (low-res, ~640px). Get the originals for launch.
+- Photos in `public/images/` are the client-supplied originals from the Draft 15 document (~48 images). The old low-res WordPress crops have been replaced.
 - `_excluded-watermarked/`: 3 stock photos with "dreamstime" watermarks. Do NOT use; licensed versions needed.
+
+### Draft 15 changes applied
+- All photography replaced with the client's supplied images
+- About Us: full long-form copy and the "ITT Contributors and Their Work" section added
+- New page: `welfare.html` (Horse Welfare & Research) — Social Licence to Operate, Five Freedoms, Five Domains, assessment tools, lameness, aftercare organisations
+- Education: full thoroughbred history added (three foundation sires, Eclipse, genetics, pedigree, steeplechasing, references)
+- Wording corrected per client marks: no "training the horses" phrasing, "Knowledge is the best care" heading removed, CLG statement in footer
+- Mobile: fixed horizontal overflow caused by left/right reveal animations under 1024px
 
 ### Still needed from client
 - Charity / company number (footer)
