@@ -81,20 +81,15 @@
 
     <nav class="hidden lg:flex items-center gap-1 text-[15px] font-semibold text-ink/80">
       <a data-nav="index" href="index.html" class="navlink">Home</a>
+      <a data-nav="about" href="about.html" class="navlink">About</a>
       <div class="dd">
-        <button class="navlink" data-group="about faq">About <svg class="w-3.5 h-3.5 inline -mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
-        <div class="ddmenu">
-          <a href="about.html"><b>About Us</b><span>Our story, vision, mission &amp; values</span></a>
-          <a href="faq.html"><b>FAQs</b><span>Answers to common questions</span></a>
-        </div>
-      </div>
-      <div class="dd">
-        <button class="navlink" data-group="schemes apply education welfare">Our Work <svg class="w-3.5 h-3.5 inline -mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+        <button class="navlink" data-group="schemes apply education welfare aftercare">Our Work <svg class="w-3.5 h-3.5 inline -mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
         <div class="ddmenu ddwide">
           <a href="schemes.html"><b>Welfare Schemes</b><span>SNS, EWF &amp; CEP explained</span></a>
           <a href="apply.html"><b>Apply for Help</b><span>Check eligibility in 1 minute</span></a>
           <a href="education.html"><b>Education &amp; Research</b><span>History and origins of the breed</span></a>
           <a href="welfare.html"><b>Horse Welfare &amp; Research</b><span>Social licence, welfare science &amp; resources</span></a>
+          <a href="aftercare.html"><b>Aftercare &amp; Organisations</b><span>Retraining, rehoming &amp; useful contacts</span></a>
         </div>
       </div>
       <a data-nav="news" href="news.html" class="navlink">News &amp; Events</a>
@@ -125,8 +120,9 @@
       <a href="index.html" class="mlink">Home</a><a href="about.html" class="mlink">About Us</a>
       <a href="schemes.html" class="mlink">Welfare Schemes</a><a href="apply.html" class="mlink">Apply for Help</a>
       <a href="education.html" class="mlink">Education</a><a href="welfare.html" class="mlink">Horse Welfare</a>
+      <a href="aftercare.html" class="mlink">Aftercare</a>
       <a href="news.html" class="mlink">News &amp; Events</a>
-      <a href="get-involved.html" class="mlink">Get Involved</a><a href="faq.html" class="mlink">FAQs</a>
+      <a href="get-involved.html" class="mlink">Get Involved</a>
       <a href="contact.html" class="mlink">Contact</a>
       <a href="donate.html" class="mlink !bg-forest !text-white text-center">Donate</a>
     </nav>
@@ -137,7 +133,7 @@
 <main>
   <!-- ===== HERO ===== -->
   <section class="relative bg-forest-dark text-white overflow-hidden">
-    <img src="images/horse-blaze.jpg" alt="" class="absolute inset-0 w-full h-full object-cover opacity-30">
+    <img src="images/foal-paddock.jpg" alt="A young thoroughbred in a paddock" class="absolute inset-0 w-full h-full object-cover opacity-30">
     <div class="absolute inset-0 bg-gradient-to-r from-forest-dark via-forest-dark/85 to-forest-dark/30"></div>
     <div class="relative max-w-7xl mx-auto px-4 sm:px-6 py-20 lg:py-28 grid lg:grid-cols-2 gap-10 items-center">
       <div class="reveal-l">
@@ -169,6 +165,13 @@
     </div>
   </section>
 
+  <!-- ===== PHOTOGRAPHY ===== -->
+  <section class="pb-20 lg:pb-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <img src="images/dressage.jpg" alt="A thoroughbred and rider in a dressage arena" class="reveal rounded-[2rem] w-full h-72 object-cover">
+    </div>
+  </section>
+
   <!-- ===== PROCESS ===== -->
   <section class="bg-white py-20 lg:py-28">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
@@ -181,7 +184,7 @@
         <div class="reveal relative text-center"><div class="w-16 h-16 mx-auto rounded-2xl bg-forest text-white grid place-items-center font-serif text-3xl font-bold shadow-lg">1</div><h3 class="font-serif font-bold text-2xl text-forest mt-5">Contact us</h3><p class="mt-2 text-ink/70 text-[15px]">Email welfare@itt.ie or use our form with details of the horse and its circumstances.</p></div>
         <div class="reveal relative text-center" style="transition-delay:.1s"><div class="w-16 h-16 mx-auto rounded-2xl bg-plum text-white grid place-items-center font-serif text-3xl font-bold shadow-lg">2</div><h3 class="font-serif font-bold text-2xl text-forest mt-5">Application form</h3><p class="mt-2 text-ink/70 text-[15px]">Complete the detailed form with clinical veterinary reports and financial information.</p></div>
         <div class="reveal relative text-center" style="transition-delay:.2s"><div class="w-16 h-16 mx-auto rounded-2xl bg-forest-light text-white grid place-items-center font-serif text-3xl font-bold shadow-lg">3</div><h3 class="font-serif font-bold text-2xl text-forest mt-5">Careful review</h3><p class="mt-2 text-ink/70 text-[15px]">Our team reviews each case. Screening is robust so support reaches genuine cases.</p></div>
-        <div class="reveal relative text-center" style="transition-delay:.3s"><div class="w-16 h-16 mx-auto rounded-2xl bg-forest text-white grid place-items-center font-serif text-3xl font-bold shadow-lg">4</div><h3 class="font-serif font-bold text-2xl text-forest mt-5">Decision &amp; support</h3><p class="mt-2 text-ink/70 text-[15px]">Funding is matched to the horse's individual needs, together with our partners.</p></div>
+        <div class="reveal relative text-center" style="transition-delay:.3s"><div class="w-16 h-16 mx-auto rounded-2xl bg-forest text-white grid place-items-center font-serif text-3xl font-bold shadow-lg">4</div><h3 class="font-serif font-bold text-2xl text-forest mt-5">Decision &amp; support</h3><p class="mt-2 text-ink/70 text-[15px]">Our team considers each case and the support that may be available, together with our partners.</p></div>
       </div>
     </div>
   </section>
@@ -189,7 +192,7 @@
   <!-- ===== WHAT TO PREPARE ===== -->
   <section class="py-20 lg:py-28">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-12 items-center">
-      <img src="images/horse-bw-halter.jpg" alt="A horse resting its head against its carer" class="reveal-l rounded-[2rem] w-full h-[28rem] object-cover object-[50%_30%]">
+      <img src="images/horse-walking.jpg" alt="A thoroughbred walking in hand" class="reveal-l rounded-[2rem] w-full h-[28rem] object-cover object-[50%_30%]">
       <div class="reveal-r">
         <p class="eyebrow text-plum">Before you apply</p>
         <h2 class="font-serif font-bold text-forest text-4xl sm:text-5xl mt-3 leading-tight">Helpful things to have ready</h2>
@@ -219,9 +222,9 @@
         <li><a href="apply.html" class="hover:text-white">Apply for Help</a></li>
         <li><a href="education.html" class="hover:text-white">Education &amp; Research</a></li>
         <li><a href="welfare.html" class="hover:text-white">Horse Welfare &amp; Research</a></li>
+        <li><a href="aftercare.html" class="hover:text-white">Aftercare &amp; Organisations</a></li>
         <li><a href="news.html" class="hover:text-white">News &amp; Events</a></li>
         <li><a href="get-involved.html" class="hover:text-white">Get Involved</a></li>
-        <li><a href="faq.html" class="hover:text-white">FAQs</a></li>
       </ul>
     </div>
     <div>
@@ -245,7 +248,7 @@
   <div class="border-t border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row gap-3 justify-between text-sm text-white/50">
       <p>© <span id="yr"></span> Irish Thoroughbred Trust (ITT). Protect · Support · Celebrate.</p>
-      <p>ITT is a company limited by guarantee (CLG). Company no: <span class="text-white/70">[to be added]</span></p>
+      <p>ITT is a company limited by guarantee (CLG), established with A&amp;L Goodbody, Solicitors, Dublin. Company no: <span class="text-white/70">[to be added]</span></p>
     </div>
   </div>
 </footer>
